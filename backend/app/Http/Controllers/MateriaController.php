@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Http\Controllers;
@@ -81,7 +82,7 @@ class MateriaController extends Controller
         $materia = DB::transaction(function () use ($datos) {
             $materia = Materia::create([
                 'nombre_mat' => $datos['nombre_mat'],
-                'descripcion' => $datos['descripcion'],
+                'descripcion' => $datos['descripcion'] ?? null,
             ]);
 
             if ($datos['tipo'] === 'Maestria') {
@@ -307,6 +308,10 @@ class MateriaController extends Controller
             ], 422);
         }
 
+        // ========================================
+        // VALIDACIONES CORREGIDAS
+        // ========================================
+
         $datos = $request->validate([
             'nombre_mat' => [
                 'sometimes',
@@ -314,37 +319,104 @@ class MateriaController extends Controller
                 'string',
                 'max:150',
             ],
+
             'descripcion' => [
                 'sometimes',
                 'nullable',
                 'string',
             ],
-            'creditos' => ['sometimes', 'required', 'integer', 'min:1'],
-            'id_mod' => [Rule::requiredIf($request->has('creditos') && !$request->has('id_malla')), 'prohibited_with:id_malla', 'integer', 'exists:modulo,id_mod'],
-            'id_malla' => [Rule::requiredIf($request->has('creditos') && !$request->has('id_mod')), 'prohibited_with:id_mod', 'integer', 'exists:malla_curricular,id_malla'],
+
+            'creditos' => [
+                'sometimes',
+                'required',
+                'integer',
+                'min:1',
+            ],
+
+            // Si se actualizan créditos de maestría,
+            // se identifica el módulo correspondiente.
+            //
+            // No se permite enviar simultáneamente
+            // un módulo y una malla con valores.
+
+            'id_mod' => [
+                Rule::requiredIf(
+                    $request->filled('creditos') &&
+                    !$request->filled('id_malla')
+                ),
+
+                Rule::prohibitedIf(
+                    $request->filled('id_malla')
+                ),
+
+                'nullable',
+                'integer',
+                'exists:modulo,id_mod',
+            ],
+
+            // Si se actualizan créditos de diplomado,
+            // se identifica la malla correspondiente.
+
+            'id_malla' => [
+                Rule::requiredIf(
+                    $request->filled('creditos') &&
+                    !$request->filled('id_mod')
+                ),
+
+                Rule::prohibitedIf(
+                    $request->filled('id_mod')
+                ),
+
+                'nullable',
+                'integer',
+                'exists:malla_curricular,id_malla',
+            ],
         ]);
 
+        // Separar datos curriculares de los datos
+        // generales de la materia.
         $creditos = $datos['creditos'] ?? null;
         $idModulo = $datos['id_mod'] ?? null;
         $idMalla = $datos['id_malla'] ?? null;
-        unset($datos['creditos'], $datos['id_mod'], $datos['id_malla']);
+
+        unset(
+            $datos['creditos'],
+            $datos['id_mod'],
+            $datos['id_malla']
+        );
+
+        // ========================================
+        // ACTUALIZAR CRÉDITOS CURRICULARES
+        // ========================================
 
         if ($creditos !== null) {
             $tabla = $idModulo ? 'compone' : 'integra';
-            $columna = $tabla === 'compone' ? 'id_mod' : 'id_malla';
+
+            $columna = $tabla === 'compone'
+                ? 'id_mod'
+                : 'id_malla';
+
             $idDestino = $idModulo ?? $idMalla;
+
             $actualizados = DB::table($tabla)
                 ->where('id_mat', $materia->id_mat)
                 ->where($columna, $idDestino)
-                ->update(['creditos' => $creditos]);
+                ->update([
+                    'creditos' => $creditos,
+                ]);
 
             if ($actualizados === 0) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'No se encontró la asignación curricular de esta materia.',
+                    'message' =>
+                        'No se encontró la asignación curricular de esta materia.',
                 ], 422);
             }
         }
+
+        // ========================================
+        // ACTUALIZAR DATOS GENERALES
+        // ========================================
 
         $materia->update($datos);
 

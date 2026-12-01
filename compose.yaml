@@ -1,3 +1,4 @@
+
 services:
   app:
     build:
@@ -34,9 +35,14 @@ services:
       AUTORUN_LARAVEL_MIGRATION: "true"
       AUTORUN_LARAVEL_MIGRATION_FORCE: "true"
       HEALTHCHECK_PATH: /up
+
     volumes:
+      # Almacenamiento persistente de Laravel
       - public_storage:/var/www/html/storage/app/public
+
+      # Caché de Laravel
       - app_cache:/var/www/html/storage/framework/cache/data
+
     depends_on:
       db:
         condition: service_healthy
@@ -51,8 +57,14 @@ services:
     restart: unless-stopped
     expose:
       - "80"
+
     networks:
       - dokploy-network
+
+    volumes:
+      # Compartir archivos de Laravel con Nginx
+      # Solo lectura para proteger los archivos
+      - public_storage:/var/www/html/storage/app/public:ro
 
   db:
     image: postgres:16-alpine

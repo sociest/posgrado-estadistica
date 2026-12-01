@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\Materia;
 use App\Models\MateriaMaestria;
 use App\Models\ModuloDiplomado;

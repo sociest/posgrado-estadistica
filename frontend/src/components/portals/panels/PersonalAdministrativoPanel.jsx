@@ -6,11 +6,6 @@ import { useDialogAccessibility } from '../../../hooks/useDialogAccessibility';
 const FORMULARIO_VACIO = {
   nombre: '',
   cargo: '',
-  grado: '',
-  oficina: '',
-  email: '',
-  telefono: '',
-  biografia: '',
   foto_url: '',
   es_director: false,
   orden: 1,
@@ -68,7 +63,7 @@ export default function PersonalAdministrativoPanel() {
     try {
       await apiJson(registroId ? `/api/personal-administrativo/${registroId}` : '/api/personal-administrativo', {
         method: registroId ? 'PUT' : 'POST',
-        body: { ...formulario, orden: Number(formulario.orden) },
+        body: { nombre: formulario.nombre, cargo: formulario.cargo, foto_url: formulario.foto_url || null },
       });
       setModalAbierto(false);
       setAviso(registroId ? 'Personal administrativo actualizado.' : 'Personal administrativo guardado en la base de datos.');
@@ -109,15 +104,14 @@ export default function PersonalAdministrativoPanel() {
 
       <div className="data-table-container">
         <table className="data-table">
-          <thead><tr><th>Nombre</th><th>Cargo</th><th>Oficina</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <thead><tr><th>Nombre</th><th>Cargo</th><th>Estado</th><th>Acciones</th></tr></thead>
           <tbody>
-            {cargando ? <tr><td colSpan={5}>Cargando personal…</td></tr> : personal.length === 0 ? (
-              <tr><td colSpan={5} style={{ textAlign: 'center', padding: '2rem' }}>No hay personal administrativo registrado.</td></tr>
+            {cargando ? <tr><td colSpan={4}>Cargando personal…</td></tr> : personal.length === 0 ? (
+              <tr><td colSpan={4} style={{ textAlign: 'center', padding: '2rem' }}>No hay personal administrativo registrado.</td></tr>
             ) : personal.map((persona) => (
               <tr key={persona.id_personal}>
-                <td><strong>{persona.nombre}</strong>{persona.es_director && <div style={{ color: 'var(--color-green-inst)', fontSize: '.78rem' }}>Dirección</div>}</td>
+                <td><strong>{persona.nombre}</strong></td>
                 <td>{persona.cargo}</td>
-                <td>{persona.oficina || '—'}</td>
                 <td>{persona.activo ? 'Activo' : 'Inactivo'}</td>
                 <td style={{ display: 'flex', gap: '.5rem', flexWrap: 'wrap' }}>
                   <button type="button" className="btn btn-secondary btn-sm" onClick={() => abrirEdicion(persona)}>Editar</button>
@@ -139,15 +133,8 @@ export default function PersonalAdministrativoPanel() {
             {error && <p role="alert" className="em-alert em-alert-error">{error}</p>}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
               <label className="form-group">Nombre completo<input className="form-input" required maxLength={150} value={formulario.nombre} onChange={(e) => setFormulario({ ...formulario, nombre: e.target.value })} /></label>
-              <label className="form-group">Grado o título<input className="form-input" maxLength={200} value={formulario.grado || ''} onChange={(e) => setFormulario({ ...formulario, grado: e.target.value })} /></label>
-              <label className="form-group">Oficina<input className="form-input" maxLength={255} value={formulario.oficina || ''} onChange={(e) => setFormulario({ ...formulario, oficina: e.target.value })} /></label>
-              <label className="form-group">Correo electrónico<input className="form-input" type="email" maxLength={255} value={formulario.email || ''} onChange={(e) => setFormulario({ ...formulario, email: e.target.value })} /></label>
-              <label className="form-group">Teléfono<input className="form-input" type="tel" maxLength={40} value={formulario.telefono || ''} onChange={(e) => setFormulario({ ...formulario, telefono: e.target.value })} /></label>
+              <label className="form-group">Cargo<input className="form-input" required maxLength={200} value={formulario.cargo} onChange={(e) => setFormulario({ ...formulario, cargo: e.target.value })} /></label>
               <label className="form-group">URL de fotografía<input className="form-input" type="url" value={formulario.foto_url || ''} onChange={(e) => setFormulario({ ...formulario, foto_url: e.target.value })} placeholder="https://…" /></label>
-              <label className="form-group">Orden de presentación<input className="form-input" type="number" min="0" value={formulario.orden} onChange={(e) => setFormulario({ ...formulario, orden: e.target.value })} /></label>
-              <label className="form-group" style={{ gridColumn: '1 / -1' }}>Biografía<textarea className="form-input" rows={4} value={formulario.biografia || ''} onChange={(e) => setFormulario({ ...formulario, biografia: e.target.value })} /></label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '.5rem' }}><input type="checkbox" checked={Boolean(formulario.es_director)} onChange={(e) => setFormulario({ ...formulario, es_director: e.target.checked })} /> Mostrar como dirección</label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '.5rem' }}><input type="checkbox" checked={Boolean(formulario.activo)} onChange={(e) => setFormulario({ ...formulario, activo: e.target.checked })} /> Publicar en el portal</label>
             </div>
             <footer style={{ display: 'flex', justifyContent: 'flex-end', gap: '.75rem', marginTop: '1.25rem' }}>
               <button type="button" className="btn btn-secondary" onClick={() => setModalAbierto(false)} disabled={guardando}>Cancelar</button>

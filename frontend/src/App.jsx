@@ -24,6 +24,7 @@ const AdminPortal = lazy(() => import('./components/portals/AdminPortal').then((
 
 import './styles/index.css';
 import './styles/components.css';
+import './styles/responsive.css';
 
 const getInitialHashState = () => {
   const hash = typeof window !== 'undefined' ? window.location.hash || '' : '';

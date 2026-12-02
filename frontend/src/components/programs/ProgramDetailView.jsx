@@ -778,7 +778,7 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
         {/* ── LAYOUT PRINCIPAL: 2 Columnas ── */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1fr) 300px',
+          gridTemplateColumns: activeTab === 'docentes' ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) 300px',
           gap: '1.75rem',
           alignItems: 'start',
         }} className="program-content-grid">
@@ -978,27 +978,27 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
 
             {/* ════ TAB 3: DOCENTES DEL PROGRAMA ════ */}
             {activeTab === 'docentes' && (
-              <section className="program-faculty animate-fade-in" aria-labelledby="program-faculty-title">
-                <header className="program-faculty__header">
+              <section className="program-faculty animate-fade-in" aria-labelledby="program-faculty-title" style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem', padding: '0.5rem 0 1.25rem' }}>
+                <header className="program-faculty__header" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1rem', padding: '0.25rem 0 1.2rem', borderBottom: '1px solid #dce5ed' }}>
                   <div>
-                    <span className="program-faculty__eyebrow">Equipo académico</span>
-                    <h2 id="program-faculty-title">Docentes del programa</h2>
-                    <p>Conoce a las personas que acompañan la formación académica.</p>
+                    <span className="program-faculty__eyebrow" style={{ display: 'inline-block', marginBottom: '0.3rem', color: '#24754c', fontSize: '0.72rem', fontWeight: 850, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Equipo académico</span>
+                    <h2 id="program-faculty-title" style={{ margin: 0, color: '#142538', fontSize: 'clamp(1.45rem, 3vw, 2rem)', fontWeight: 900 }}>Docentes del programa</h2>
+                    <p style={{ margin: '0.35rem 0 0', color: '#607185', fontSize: '0.95rem' }}>Conoce a las personas que acompañan la formación académica.</p>
                   </div>
-                  <span className="program-faculty__count">
+                  <span className="program-faculty__count" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.55rem 0.85rem', border: '1px solid #cfe4d7', borderRadius: 999, background: '#eef8f1', color: '#17633e', fontSize: '0.84rem', fontWeight: 800 }}>
                     <Users size={16} aria-hidden="true" />
                     {docentesList.length} {docentesList.length === 1 ? 'docente' : 'docentes'}
                   </span>
                 </header>
 
                 {docentesList.length === 0 ? (
-                  <div className="program-faculty__empty">
-                    <span className="program-faculty__empty-icon"><Users size={25} aria-hidden="true" /></span>
-                    <h3>Aún no hay docentes para mostrar</h3>
-                    <p>La información del equipo académico aparecerá aquí cuando esté disponible.</p>
+                  <div className="program-faculty__empty" style={{ display: 'grid', justifyItems: 'center', gap: '0.55rem', padding: '2.75rem 1.25rem', border: '1px dashed #cbd8e4', borderRadius: 18, background: 'linear-gradient(135deg, #fff, #f3f8f6)', textAlign: 'center' }}>
+                    <span className="program-faculty__empty-icon" style={{ display: 'grid', width: '3rem', height: '3rem', placeItems: 'center', borderRadius: 15, background: '#e7f3eb', color: '#237449' }}><Users size={25} aria-hidden="true" /></span>
+                    <h3 style={{ margin: 0, color: '#142538', fontSize: '1.08rem' }}>Aún no hay docentes para mostrar</h3>
+                    <p style={{ margin: 0, color: '#637489', fontSize: '0.9rem' }}>La información del equipo académico aparecerá aquí cuando esté disponible.</p>
                   </div>
                 ) : (
-                  <div className="program-faculty__grid">
+                  <div className="program-faculty__grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: '1.2rem' }}>
                     {docentesList.map((doc, idx) => {
                       const docId = doc.id ?? idx;
                       const palette = programFacultyPalettes[idx % programFacultyPalettes.length];
@@ -1006,18 +1006,18 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                         <article
                           key={docId}
                           className="program-faculty-card"
-                          style={{ '--faculty-accent': palette.accent, '--faculty-soft': palette.soft }}
+                          style={{ '--faculty-accent': palette.accent, '--faculty-soft': palette.soft, position: 'relative', display: 'flex', minHeight: 275, flexDirection: 'column', alignItems: 'center', padding: '1.6rem 1.35rem 1.25rem', overflow: 'hidden', border: `1px solid ${palette.soft}`, borderRadius: 20, background: `linear-gradient(180deg, ${palette.soft}, #fff 45%)`, boxShadow: '0 12px 28px -24px rgba(15, 35, 55, 0.4)', textAlign: 'center' }}
                         >
-                          <div className="program-faculty-card__portrait">
+                          <div className="program-faculty-card__portrait" style={{ display: 'grid', width: 116, height: 116, flex: '0 0 auto', marginBottom: '0.95rem', overflow: 'hidden', placeItems: 'center', border: '4px solid #fff', borderRadius: '50%', background: `linear-gradient(140deg, ${palette.accent}, #13243a)`, color: '#fff', fontSize: '2rem', fontWeight: 900 }}>
                             {doc.avatar ? (
-                              <img src={doc.avatar} alt={`Fotografía de ${doc.name}`} loading="lazy" />
+                              <img src={doc.avatar} alt={`Fotografía de ${doc.name}`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             ) : (
                               <span aria-hidden="true">{initialsFromName(doc.name) || 'D'}</span>
                             )}
                           </div>
-                          <h3 className="program-faculty-card__name">{doc.name}</h3>
-                          {doc.specialty && <span className="program-faculty-card__specialty">{doc.specialty}</span>}
-                          {doc.degree && <span className="program-faculty-card__degree">{doc.degree}</span>}
+                          <h3 className="program-faculty-card__name" style={{ margin: '0.1rem 0 0.45rem', color: '#17283b', fontSize: '1.12rem', fontWeight: 850, lineHeight: 1.3, overflowWrap: 'anywhere' }}>{doc.name || 'Docente'}</h3>
+                          {doc.specialty && <span className="program-faculty-card__specialty" style={{ display: 'inline-flex', marginBottom: '0.55rem', padding: '0.28rem 0.65rem', borderRadius: 999, background: palette.soft, color: palette.accent, fontSize: '0.78rem', fontWeight: 750 }}>{doc.specialty}</span>}
+                          {doc.degree && <span className="program-faculty-card__degree" style={{ display: 'inline-flex', marginBottom: '0.75rem', padding: '0.32rem 0.72rem', borderRadius: 999, background: palette.soft, color: palette.accent, fontSize: '0.78rem', fontWeight: 800 }}>{doc.degree}</span>}
                           {doc.bio && (
                             <button type="button" className="program-faculty-card__details" onClick={() => setSelectedFaculty({ ...doc, palette })}>
                               Ver descripción
@@ -1319,9 +1319,9 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
 
           {/* ── COLUMNA DERECHA: AFICHE Y DATOS DE BD ── */}
           <aside style={{
+            display: activeTab === 'docentes' ? 'none' : 'flex',
             position: 'sticky',
             top: '140px',
-            display: 'flex',
             flexDirection: 'column',
             gap: '1.25rem',
           }} className="program-detail-aside">

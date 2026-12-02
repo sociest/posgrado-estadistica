@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { programaService } from '../../services/programaService';
-import cienciaBanner from '../../assets/images/banner/banner_maestria_datos.png';
+import promoPhoto from '../../assets/images/carrusel/hero_banner.jpg';
 import { useInstitutionWhatsApp } from '../../hooks/useInstitutionWhatsApp';
 
 const meaningful = (value) => {
@@ -52,7 +52,6 @@ const scoreProgram = (program) => {
 };
 
 export const PromotionalBannerSection = ({ onSelectProgram }) => {
-  const [bannerUrl, setBannerUrl] = useState(cienciaBanner);
   const [targetProgram, setTargetProgram] = useState(null);
   const [activeEdition, setActiveEdition] = useState(null);
 
@@ -69,8 +68,6 @@ export const PromotionalBannerSection = ({ onSelectProgram }) => {
         const edicionActiva = featured.ediciones?.find((edicion) => ['Abierta', 'En Curso', 'En Proceso'].includes(edicion.estado))
           ?? featured.ediciones?.[0];
         setActiveEdition(edicionActiva || null);
-        const banner = featured.banner || edicionActiva?.banner;
-        if (banner) setBannerUrl(banner);
       }
     }).catch((error) => {
       console.error('Error cargando banner promocional desde la base de datos:', error);
@@ -88,7 +85,8 @@ export const PromotionalBannerSection = ({ onSelectProgram }) => {
     }
   };
 
-  const programTitle = titleCaseProgram(meaningful(targetProgram?.nombre_programa || targetProgram?.title) || 'Oferta de Maestría');
+  const rawProgramTitle = meaningful(targetProgram?.nombre_programa || targetProgram?.title);
+  const programTitle = rawProgramTitle ? titleCaseProgram(rawProgramTitle) : 'Maestría en Ciencia y Análisis de Datos';
   const whatsappUrl = useInstitutionWhatsApp(`Hola, deseo información sobre ${programTitle}${activeEdition?.nombre_edicion ? `, ${activeEdition.nombre_edicion}` : ''}.`);
 
   return (
@@ -102,152 +100,55 @@ export const PromotionalBannerSection = ({ onSelectProgram }) => {
         overflow: 'hidden',
       }}
     >
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 0.95fr) minmax(0, 1.15fr)',
-          width: '100%',
-          background: '#0B192C',
-          alignItems: 'center',
-        }}
-        className="promo-banner-grid"
-      >
-        {/* ── Imagen completa a un lado ── */}
-        <div
-          onClick={handleRedirect}
-          title="Haz clic para ver más información de la maestría"
-          style={{
-            position: 'relative',
-            background: '#060e18',
-            cursor: 'pointer',
-            overflow: 'hidden',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '0.75rem 1rem',
-            height: '100%',
-          }}
-          className="promo-image-box"
-        >
-          <img
-            src={bannerUrl}
-            alt={`Banner de ${programTitle} - UMSA`}
-            style={{
-              maxWidth: '100%',
-              maxHeight: '340px',
-              width: 'auto',
-              height: 'auto',
-              objectFit: 'contain',
-              display: 'block',
-              borderRadius: '6px',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
-              transition: 'transform 0.3s ease',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.02)')}
-            onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-          />
+      <div className="promo-banner-grid">
+        <div className="promo-image-box">
+          <img src={promoPhoto} alt="Estudiante analizando datos en una computadora" />
         </div>
 
-        {/* ── Panel en tono azul elegante ── */}
-        <div
-          style={{
-            background: 'linear-gradient(145deg, #0B192C 0%, #1E3E62 100%)',
-            padding: 'clamp(1.5rem, 2.5vw, 2.2rem) clamp(1.5rem, 4vw, 3.5rem)',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            gap: '0.75rem',
-            color: '#ffffff',
-          }}
-        >
-          <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)', fontWeight: 900, color: '#ffffff', margin: 0, lineHeight: 1.15 }}>
-            Inscríbete ahora
-          </h2>
+        <div className="promo-banner-copy">
+          <p className="promo-banner-eyebrow">POSGRADO · UMSA · FCPN · ESTADÍSTICA</p>
+          <h2>{programTitle}</h2>
+          <p className="promo-banner-tagline">Transforma datos en conocimiento y desarrolla soluciones basadas en inteligencia artificial.</p>
 
-          {/* Acciones principales */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              flexWrap: 'wrap',
-              marginTop: '0.25rem',
-            }}
-          >
-            <button
-              onClick={handleRedirect}
-              disabled={!targetProgram}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                background: '#2563eb',
-                color: '#ffffff',
-                border: 'none',
-                borderRadius: '4px',
-                padding: '0.65rem 1.4rem',
-                fontSize: '0.85rem',
-                fontWeight: 800,
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase',
-                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)',
-                transition: 'all 0.2s ease',
-                opacity: targetProgram ? 1 : 0.65,
-                cursor: targetProgram ? 'pointer' : 'not-allowed',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#1d4ed8';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#2563eb';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
-            >
-              <span>Más información</span>
-              <ArrowRight size={15} />
+          <ul className="promo-banner-benefits" aria-label="Áreas de formación">
+            <li>Ciencia de datos</li>
+            <li>Machine Learning</li>
+            <li>Big Data</li>
+          </ul>
+
+          <div className="promo-banner-actions">
+            <button type="button" onClick={handleRedirect} disabled={!targetProgram}>
+              <span>Conoce el programa</span>
+              <ArrowRight size={17} aria-hidden="true" />
             </button>
-
-            <a
-              href={whatsappUrl || undefined}
-              aria-disabled={!whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                background: 'rgba(255, 255, 255, 0.1)',
-                color: '#ffffff',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                borderRadius: '4px',
-                padding: '0.65rem 1.2rem',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                backdropFilter: 'blur(6px)',
-                transition: 'background 0.2s ease',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)')}
-              onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)')}
-            >
-              <MessageCircle size={15} />
+            <a href={whatsappUrl || undefined} aria-disabled={!whatsappUrl} target="_blank" rel="noreferrer">
+              <MessageCircle size={17} aria-hidden="true" />
               <span>WhatsApp</span>
             </a>
           </div>
+
+          <p className="promo-banner-identity">Carrera de Estadística · UMSA · FCPN</p>
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 860px) {
-          .promo-banner-grid {
-            grid-template-columns: 1fr !important;
-          }
-          .promo-image-box {
-            max-height: 240px !important;
-            min-height: 200px !important;
-          }
-        }
+        .promo-banner-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); align-items: stretch; gap: clamp(1.5rem, 4vw, 3.5rem); width: min(100%, 1320px); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); }
+        .promo-image-box { min-height: 340px; overflow: hidden; border-radius: 18px; }
+        .promo-image-box img { display: block; width: 100%; height: 100%; min-height: 340px; object-fit: cover; object-position: center; }
+        .promo-banner-copy { display: flex; flex-direction: column; justify-content: center; gap: 1rem; color: #fff; }
+        .promo-banner-eyebrow { margin: 0; color: #93c5fd; font-size: .75rem; font-weight: 850; letter-spacing: .12em; }
+        .promo-banner-copy h2 { margin: 0; color: #fff; font-size: clamp(1.8rem, 3.2vw, 2.65rem); font-weight: 900; line-height: 1.12; letter-spacing: -.03em; }
+        .promo-banner-tagline { margin: 0; max-width: 38ch; color: #e2e8f0; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.6; }
+        .promo-banner-benefits { display: flex; flex-wrap: wrap; gap: .55rem; margin: .15rem 0; padding: 0; list-style: none; }
+        .promo-banner-benefits li { padding: .45rem .7rem; border: 1px solid rgba(147,197,253,.35); border-radius: 999px; background: rgba(147,197,253,.1); color: #dbeafe; font-size: .82rem; font-weight: 750; }
+        .promo-banner-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .2rem; }
+        .promo-banner-actions button, .promo-banner-actions a { display: inline-flex; min-height: 2.9rem; align-items: center; justify-content: center; gap: .5rem; padding: .7rem 1rem; border: 0; border-radius: 9px; background: #16834f; color: #fff; font: inherit; font-size: .87rem; font-weight: 850; text-decoration: none; cursor: pointer; transition: transform .18s ease, background .18s ease; }
+        .promo-banner-actions button:hover, .promo-banner-actions a:hover { transform: translateY(-2px); background: #0f6b40; }
+        .promo-banner-actions button:disabled, .promo-banner-actions a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; pointer-events: none; }
+        .promo-banner-identity { margin: .2rem 0 0; color: #bfdbfe; font-size: .78rem; font-weight: 700; }
+        @media (max-width: 860px) { .promo-banner-grid { grid-template-columns: 1fr; gap: 1.4rem; } .promo-image-box, .promo-image-box img { min-height: 230px; max-height: 300px; } .promo-banner-copy { padding: .25rem; } }
+        @media (max-width: 480px) { .promo-banner-grid { padding: 1.2rem; } .promo-image-box, .promo-image-box img { min-height: 190px; } .promo-banner-actions { flex-direction: column; } .promo-banner-actions button, .promo-banner-actions a { width: 100%; box-sizing: border-box; } }
+        @media (prefers-reduced-motion: reduce) { .promo-banner-actions button, .promo-banner-actions a { transition: none; } }
       `}</style>
     </section>
   );

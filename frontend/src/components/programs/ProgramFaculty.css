@@ -128,6 +128,79 @@
   font-weight: 800;
 }
 
+.program-faculty-card__specialty {
+  display: inline-flex;
+  margin-bottom: 0.55rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--faculty-accent) 25%, white);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--faculty-soft) 72%, white);
+  color: var(--faculty-accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.program-faculty-card__details {
+  margin-top: auto;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--faculty-accent) 30%, white);
+  border-radius: 9px;
+  background: var(--faculty-soft);
+  color: var(--faculty-accent);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.program-faculty-card__details:hover { background: var(--faculty-accent); color: #fff; }
+
+.program-faculty-modal {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(8, 20, 34, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.program-faculty-modal__panel {
+  position: relative;
+  display: flex;
+  width: min(100%, 640px);
+  max-height: min(86vh, 780px);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  overflow-y: auto;
+  padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, var(--faculty-accent) 28%, white);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.program-faculty-modal__panel .program-faculty-card__portrait { width: 104px; height: 104px; margin-bottom: 0.25rem; }
+.program-faculty-modal__panel h2 { margin: 0; color: #17283b; font-size: 1.45rem; }
+.program-faculty-modal__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.8rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f6;
+  color: #26384a;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.program-faculty-modal__description { width: 100%; margin: 0.5rem 0 0; color: #56677a; font-size: 1rem; line-height: 1.75; text-align: left; white-space: pre-line; }
+
 .program-faculty-card__bio {
   max-width: 34ch;
   margin: 0.15rem auto 0.9rem;

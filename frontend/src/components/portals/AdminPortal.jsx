@@ -1779,7 +1779,7 @@ export const AdminPortal = ({ onExitAdmin }) => {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem' }}>
                 <div className="form-group">
                   <label className="form-label">Tipo de Programa</label>
                   <select
@@ -1793,18 +1793,6 @@ export const AdminPortal = ({ onExitAdmin }) => {
                   </select>
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">Créditos Totales</label>
-                  <input
-                    type="number"
-                    min="30"
-                    max="200"
-                    required
-                    value={programForm.credits}
-                    onChange={(e) => setProgramForm({ ...programForm, credits: e.target.value })}
-                    className="form-input"
-                  />
-                </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>

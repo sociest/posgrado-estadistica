@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ChevronDown,
@@ -72,6 +73,22 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
   const [activeSemesterTab, setActiveSemesterTab] = useState(0);
   const [selectedMallaId, setSelectedMallaId] = useState(null);
   const [selectedFaculty, setSelectedFaculty] = useState(null);
+
+  useEffect(() => {
+    if (!selectedFaculty) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setSelectedFaculty(null);
+    };
+
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedFaculty]);
 
   // Cargar datos en vivo exclusivamente desde la base de datos (REST API Laravel)
   useEffect(() => {
@@ -1187,7 +1204,7 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                   </div>
                 )}
 
-                {selectedFaculty && (
+                {selectedFaculty && createPortal(
                   <div className="program-faculty-modal" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedFaculty(null); }}>
                     <section className="program-faculty-modal__panel" role="dialog" aria-modal="true" aria-labelledby="program-faculty-modal-title" style={{ '--faculty-accent': selectedFaculty.palette.accent, '--faculty-soft': selectedFaculty.palette.soft }}>
                       <button type="button" className="program-faculty-modal__close" aria-label="Cerrar descripción" onClick={() => setSelectedFaculty(null)}>×</button>
@@ -1199,7 +1216,8 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                       {selectedFaculty.degree && <span className="program-faculty-card__degree">{selectedFaculty.degree}</span>}
                       <p className="program-faculty-modal__description">{selectedFaculty.bio}</p>
                     </section>
-                  </div>
+                  </div>,
+                  document.body
                 )}
 
               </section>

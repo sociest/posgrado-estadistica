@@ -1,18 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { regulationsData } from '../../data/regulationsData';
 import { downloadDocument } from '../../utils/downloader';
 import { 
   FileText, 
-  Download, 
   Search, 
-  ShieldCheck, 
-  CheckCircle2, 
-  FolderArchive,
-  ExternalLink,
-  History,
-  FolderDown,
   Calendar,
-  Layers,
   Award,
   GraduationCap,
   Filter,
@@ -21,6 +12,20 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { convocatoriaService } from '../../services/convocatoriaService';
+
+const getConvocatoriaViewUrl = (convocatoria) => {
+  const rawUrl = convocatoria?.enlace_pdf || convocatoria?.enlace_drive || convocatoria?.url;
+  if (!rawUrl) return '';
+
+  try {
+    const url = new URL(rawUrl);
+    if (!url.hostname.endsWith('drive.google.com')) return rawUrl;
+    const fileId = url.pathname.match(/\/file\/d\/([^/]+)/)?.[1] || url.searchParams.get('id');
+    return fileId ? `https://drive.google.com/file/d/${fileId}/view` : rawUrl;
+  } catch {
+    return rawUrl;
+  }
+};
 
 export const RegulationsView = () => {
   const [convocatorias, setConvocatorias] = useState([]);
@@ -489,6 +494,7 @@ Para consultar el texto íntegro escaneado con sellos de Rectorado, acuda a la S
                       const isMaster = (conv.nivel || '').toLowerCase().includes('maestr') || (conv.titulo || '').toLowerCase().includes('maestr');
                       const themeColor = isMaster ? '#1e5f35' : '#1e3a5f';
                       const categoryLabel = isMaster ? 'PROGRAMA DE MAESTRÍA' : 'DIPLOMADO';
+                      const convocatoriaUrl = getConvocatoriaViewUrl(conv);
 
                       return (
                         <div
@@ -634,76 +640,36 @@ Para consultar el texto íntegro escaneado con sellos de Rectorado, acuda a la S
                             )}
                           </div>
 
-                          {/* Drive and PDF buttons */}
-                          <div style={{
-                            display: 'grid',
-                            gridTemplateColumns: '1fr 1fr',
-                            gap: '0.75rem',
-                            padding: '1rem 1.6rem 1.25rem',
-                            borderTop: '1px solid #f1f5f9',
-                            background: '#fafbfc'
-                          }}>
-                            <a
-                              href={conv.enlace_drive}
-                              target="_blank"
-                              rel="noreferrer"
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: '0.45rem',
-                                fontSize: '0.82rem',
-                                fontWeight: 700,
-                                color: themeColor,
-                                background: '#ffffff',
-                                border: `1.5px solid ${themeColor}`,
-                                borderRadius: '6px',
-                                padding: '0.6rem 0.8rem',
-                                textDecoration: 'none',
-                                transition: 'all 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                e.currentTarget.style.background = isMaster ? '#eaf5ec' : '#edf4f9';
-                              }}
-                              onMouseLeave={(e) => {
-                                e.currentTarget.style.background = '#ffffff';
-                              }}
-                            >
-                              <FolderDown size={15} />
-                              <span>Ver en Drive</span>
-                            </a>
-
-                            <a
-                              href={conv.enlace_pdf}
-                              target="_blank"
-                              rel="noreferrer"
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: '0.45rem',
-                                fontSize: '0.82rem',
-                                fontWeight: 700,
-                                color: '#ffffff',
-                                background: themeColor,
-                                border: `1.5px solid ${themeColor}`,
-                                borderRadius: '6px',
-                                padding: '0.6rem 0.8rem',
-                                textDecoration: 'none',
-                                boxShadow: `0 3px 10px ${isMaster ? 'rgba(30,95,53,0.25)' : 'rgba(30,58,95,0.25)'}`,
-                                transition: 'opacity 0.15s ease'
-                              }}
-                              onMouseEnter={(e) => {
-                                e.currentTarget.style.opacity = '0.9';
-                              }}
-                              onMouseLeave={(e) => {
-                                e.currentTarget.style.opacity = '1';
-                              }}
-                            >
-                              <Download size={15} />
-                              <span>Descargar PDF</span>
-                            </a>
-                          </div>
+                          {convocatoriaUrl && (
+                            <div style={{ padding: '1rem 1.6rem 1.25rem', borderTop: '1px solid #f1f5f9', background: '#fafbfc' }}>
+                              <a
+                                href={convocatoriaUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Ver o descargar la convocatoria ${conv.titulo}`}
+                                style={{
+                                  display: 'inline-flex',
+                                  width: '100%',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  gap: '0.45rem',
+                                  boxSizing: 'border-box',
+                                  fontSize: '0.82rem',
+                                  fontWeight: 800,
+                                  color: '#ffffff',
+                                  background: themeColor,
+                                  border: `1.5px solid ${themeColor}`,
+                                  borderRadius: '6px',
+                                  padding: '0.7rem 0.8rem',
+                                  textDecoration: 'none',
+                                  boxShadow: `0 3px 10px ${isMaster ? 'rgba(30,95,53,0.25)' : 'rgba(30,58,95,0.25)'}`,
+                                }}
+                              >
+                                <FileText size={15} />
+                                <span>Ver / Descargar convocatoria</span>
+                              </a>
+                            </div>
+                          )}
                         </div>
                       );
                     })}

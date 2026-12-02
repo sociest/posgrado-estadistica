@@ -396,9 +396,6 @@ export const ProgramDetailModal = ({ program: initialProgram, onClose, onApply }
                 fontSize: '0.85rem',
                 color: '#475569'
               }}>
-                {prog.credits && (
-                  <span><strong style={{ color: themeColor }}>{prog.credits}</strong> créditos</span>
-                )}
                 {prog.duration && (
                   <span>Duración: <strong>{prog.duration}</strong></span>
                 )}
@@ -695,16 +692,6 @@ const ModuleAccordion = ({ semester, themeColor, themeLightBg }) => {
                 <strong style={{ fontSize: '0.88rem', color: '#1e293b' }}>
                   {mod.name}
                 </strong>
-                <span style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 600,
-                  color: themeColor,
-                  background: themeLightBg,
-                  padding: '0.15rem 0.5rem',
-                  borderRadius: '4px'
-                }}>
-                  {mod.credits} créditos · {mod.hours} hrs
-                </span>
               </div>
 
               {mod.desc && (

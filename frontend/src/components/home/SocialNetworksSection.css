@@ -1,0 +1,54 @@
+.social-promo {
+  padding: clamp(3.5rem, 7vw, 6rem) 1.25rem;
+  background: linear-gradient(180deg, #f2f5f2, #eaf0ec);
+}
+
+.social-promo__inner { width: min(1160px, 100%); margin: 0 auto; }
+.social-promo__header { max-width: 700px; margin: 0 auto 2rem; text-align: center; }
+.social-promo__eyebrow { color: #267342; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.social-promo__header h2 { margin: .55rem 0 .65rem; color: #17324b; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.035em; line-height: 1.15; }
+.social-promo__header p { margin: 0; color: #64716a; font-size: 1rem; line-height: 1.6; }
+.social-promo__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+.social-promo-card { overflow: hidden; border: 1px solid #d8e1da; border-radius: 20px; background: #fff; box-shadow: 0 14px 34px rgba(23, 50, 75, .08); }
+.social-promo-card__cover { position: relative; display: flex; min-height: 140px; align-items: flex-end; justify-content: space-between; overflow: hidden; padding: 1.15rem 1.35rem; color: white; }
+.social-promo-card__cover::before, .social-promo-card__cover::after { position: absolute; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; content: ""; }
+.social-promo-card__cover::before { width: 240px; height: 240px; top: -135px; right: -25px; }
+.social-promo-card__cover::after { width: 160px; height: 160px; top: -85px; right: 15px; }
+.social-promo-card--facebook .social-promo-card__cover { background: linear-gradient(120deg, #17324b, #315b76 70%, #4f7e9f); }
+.social-promo-card--instagram .social-promo-card__cover { background: linear-gradient(115deg, #334f45, #557b67 58%, #8ba58c); }
+.social-promo-card__cover-label { position: relative; z-index: 1; font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.social-promo-card__logo { position: relative; z-index: 1; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(255,255,255,.12); font-size: 1.1rem; font-weight: 850; }
+.social-promo-card__body { padding: 1.25rem; }
+.social-promo-card__identity { display: flex; align-items: center; gap: .8rem; }
+.social-promo-card__icon { display: grid; width: 46px; height: 46px; flex: 0 0 46px; place-items: center; border: 1px solid #e2e8e3; border-radius: 14px; background: #f7f9f7; color: #267342; }
+.social-promo-card--facebook .social-promo-card__icon { color: #315f82; }
+.social-promo-card--instagram .social-promo-card__icon { color: #557b67; }
+.social-promo-card__icon svg, .social-promo-card__button svg { width: 21px; height: 21px; fill: currentColor; }
+.social-promo-card--instagram .social-promo-card__icon svg, .social-promo-card--instagram .social-promo-card__button svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.social-promo-card__identity h3 { margin: 0; color: #17324b; font-size: 1.05rem; }
+.social-promo-card__identity div > span { display: block; margin-top: .2rem; color: #78847d; font-size: .78rem; }
+.social-promo-card__description { min-height: 44px; margin: 1rem 0; color: #64716a; font-size: .9rem; line-height: 1.55; }
+.social-promo-card__button { display: flex; min-height: 48px; align-items: center; justify-content: center; gap: .55rem; padding: .7rem 1rem; border-radius: 11px; color: #fff; font-size: .9rem; font-weight: 750; text-decoration: none; transition: filter .18s ease, transform .18s ease; }
+.social-promo-card--facebook .social-promo-card__button { background: #315f82; }
+.social-promo-card--instagram .social-promo-card__button { background: linear-gradient(100deg, #b94b66, #bd7045); }
+.social-promo-card__button:hover { filter: brightness(.94); transform: translateY(-1px); }
+.social-promo-card__button:focus-visible { outline: 3px solid #267342; outline-offset: 3px; }
+.social-promo-card__button span { margin-left: auto; font-size: 1.1rem; }
+.social-promo-card__feed-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .7rem; margin: 1.1rem 0 .65rem; padding-top: .85rem; border-top: 1px solid #e8ede9; color: #34483b; font-size: .78rem; font-weight: 750; }
+.social-promo-card__feed-head span + span { color: #89948d; font-size: .68rem; font-weight: 500; }
+.social-promo-card__feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.social-promo-post { overflow: hidden; border: 1px solid #e4eae5; border-radius: 10px; background: #fff; }
+.social-promo-post__art { position: relative; display: flex; aspect-ratio: 1; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: .6rem; color: #fff; background: linear-gradient(145deg, #17324b, #4f7e9f); }
+.social-promo-post__art::before { position: absolute; top: -30%; right: -30%; width: 90%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; box-shadow: 0 0 0 16px rgba(255,255,255,.08), 0 0 0 34px rgba(255,255,255,.06); content: ""; }
+.social-promo-post--campus .social-promo-post__art { background: linear-gradient(145deg, #647d6a, #a7b79b); }
+.social-promo-post--data .social-promo-post__art, .social-promo-post--ciencia .social-promo-post__art { background: linear-gradient(145deg, #294c65, #6689a0); }
+.social-promo-post--inscripcion .social-promo-post__art { background: linear-gradient(145deg, #267342, #6a9876); }
+.social-promo-post--comunidad .social-promo-post__art { background: linear-gradient(145deg, #5d7561, #aab698); }
+.social-promo-post__eyebrow, .social-promo-post__art strong, .social-promo-post__mark { position: relative; z-index: 1; }
+.social-promo-post__eyebrow { margin-bottom: .32rem; font-size: .48rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.social-promo-post__art strong { max-width: 12ch; font-size: clamp(.68rem, 1.2vw, .88rem); line-height: 1.1; }
+.social-promo-post__mark { position: absolute; top: .45rem; right: .5rem; color: rgba(255,255,255,.72); font-size: .54rem; font-weight: 800; letter-spacing: .08em; }
+.social-promo-post > p { display: -webkit-box; overflow: hidden; min-height: 42px; margin: 0; padding: .45rem; color: #6d7971; font-size: .64rem; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.social-promo__note { margin: 1rem 0 0; color: #78847d; font-size: .74rem; text-align: center; }
+@media (max-width: 760px) { .social-promo__grid { grid-template-columns: 1fr; } }
+@media (max-width: 380px) { .social-promo__feed { gap: .35rem; } .social-promo-card__body { padding: 1rem; } }

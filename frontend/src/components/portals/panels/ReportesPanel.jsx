@@ -37,8 +37,6 @@ const normalizarMateria = (relacion) => {
   return {
     nombre: materia?.nombre_mat || materia?.nombre || 'Materia sin nombre',
     descripcion: materia?.descripcion || '',
-    creditos: relacion?.pivot?.creditos ?? relacion?.creditos ?? '—',
-    carga: relacion?.pivot?.carga_horaria ?? relacion?.carga_horaria ?? '—',
   };
 };
 
@@ -217,9 +215,9 @@ export default function ReportesPanel() {
                     <h4>Materias detalladas ({materias.length})</h4>
                     {materias.length ? (
                       <table className="report-table">
-                        <thead><tr><th>Módulo</th><th>Materia</th><th>Créditos</th><th>Carga horaria</th><th>Descripción</th></tr></thead>
+                        <thead><tr><th>Módulo</th><th>Materia</th><th>Descripción</th></tr></thead>
                         <tbody>{materias.map((materia, index) => <tr key={`${materia.modulo}-${materia.nombre}-${index}`}>
-                          <td>{materia.modulo}</td><td>{materia.nombre}</td><td>{materia.creditos}</td><td>{materia.carga} h</td><td>{materia.descripcion || '—'}</td>
+                          <td>{materia.modulo}</td><td>{materia.nombre}</td><td>{materia.descripcion || '—'}</td>
                         </tr>)}</tbody>
                       </table>
                     ) : <p className="report-empty">La malla de esta edición no tiene materias registradas.</p>}

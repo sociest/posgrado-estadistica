@@ -787,22 +787,49 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
           <main style={{ minWidth: 0 }}>
 
             {/* ════ TAB 1: PERFIL DE EGRESO ════ */}
-            {activeTab === 'perfil' && prog.perfil_egreso && (
-              <article className="animate-fade-in" style={{
-                padding: 'clamp(1.25rem, 3vw, 2rem)',
-                border: '1px solid #dce5ed',
-                borderRadius: 14,
-                background: '#ffffff',
-                boxShadow: '0 8px 24px -22px rgba(15, 35, 55, 0.4)',
-              }}>
-                <h2 style={{ margin: '0 0 0.85rem', color: '#142538', fontSize: '1.35rem', fontWeight: 850 }}>
-                  Perfil de egreso
-                </h2>
-                <p style={{ margin: 0, color: '#475569', fontSize: '1rem', lineHeight: 1.75, whiteSpace: 'pre-line' }}>
-                  {prog.perfil_egreso}
-                </p>
-              </article>
-            )}
+            {activeTab === 'perfil' && (() => {
+              const profileSections = [
+                { title: 'Descripción del programa', value: prog.description },
+                { title: 'Perfil del aspirante', value: prog.perfil_aspirante },
+                { title: 'Perfil de egreso', value: prog.perfil_egreso },
+              ].filter((section) => typeof section.value === 'string' && section.value.trim());
+
+              return (
+                <div className="animate-fade-in" style={{ display: 'grid', gap: '1rem' }}>
+                  <article style={{
+                    padding: 'clamp(1.25rem, 3vw, 2rem)',
+                    border: '1px solid #dce5ed',
+                    borderRadius: 14,
+                    background: '#ffffff',
+                    boxShadow: '0 8px 24px -22px rgba(15, 35, 55, 0.4)',
+                  }}>
+                    <h2 style={{ margin: '0 0 1rem', color: '#142538', fontSize: '1.35rem', fontWeight: 850 }}>
+                      Perfil académico
+                    </h2>
+                    {(prog.area || prog.mencion) && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
+                        {prog.area && <span style={{ background: '#eef6f1', color: '#17643f', borderRadius: 20, padding: '0.35rem 0.75rem', fontSize: '0.85rem', fontWeight: 700 }}>Área: {prog.area}</span>}
+                        {prog.mencion && <span style={{ background: '#eff4ff', color: '#2854a5', borderRadius: 20, padding: '0.35rem 0.75rem', fontSize: '0.85rem', fontWeight: 700 }}>Mención: {prog.mencion}</span>}
+                      </div>
+                    )}
+                    {profileSections.length ? (
+                      <div style={{ display: 'grid', gap: '1.25rem' }}>
+                        {profileSections.map((section) => (
+                          <section key={section.title}>
+                            <h3 style={{ margin: '0 0 0.45rem', color: '#24364a', fontSize: '1.03rem', fontWeight: 800 }}>{section.title}</h3>
+                            <p style={{ margin: 0, color: '#475569', fontSize: '1rem', lineHeight: 1.75, whiteSpace: 'pre-line' }}>{section.value}</p>
+                          </section>
+                        ))}
+                      </div>
+                    ) : (
+                      <p style={{ margin: 0, color: '#64748b', lineHeight: 1.65 }}>
+                        Aún no se registró información del perfil académico. El área administrativa puede completar estos datos en la edición del programa.
+                      </p>
+                    )}
+                  </article>
+                </div>
+              );
+            })()}
 
             {/* ════ TAB 2: MATERIAS Y MALLA CURRICULAR (Solo de la BD) ════ */}
             {activeTab === 'materias' && (

@@ -44,7 +44,6 @@ export default function SocialNetworksSection() {
               </div>
               <div className="social-promo-card__body">
                 <div className="social-promo-card__identity">
-                  <span className="social-promo-card__icon" aria-hidden="true"><FacebookIcon /></span>
                   <div>
                     <h3>{pagina.nombre}</h3>
                     <span>{pagina.unidad}</span>

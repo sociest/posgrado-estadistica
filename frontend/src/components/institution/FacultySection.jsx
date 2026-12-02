@@ -72,7 +72,6 @@ function FacultyCard({ person, index }) {
         {person.email && <a href={`mailto:${person.email}`}><Mail size={16} aria-label="Correo electrónico" /><span>{person.email}</span></a>}
         {person.phone && <a href={`tel:${String(person.phone).replace(/[^\d+]/g, '')}`}><Phone size={16} aria-label="Teléfono" /><span>{person.phone}</span></a>}
         {person.office && <span className="directory-row__plain"><MapPin size={16} aria-label="Oficina" />{person.office}</span>}
-        {!person.email && !person.phone && !person.office && <span className="directory-row__muted">Datos de contacto no registrados</span>}
       </address>
       {person.bibliographyUrl && (
         <a href={person.bibliographyUrl} target="_blank" rel="noreferrer" className="directory-row__publication" title={`Ver producción científica de ${person.name}`}>
@@ -148,14 +147,6 @@ export default function FacultySection({
           </div>
         )}
 
-        {empty && (
-          <div className="inst-panel" style={{ textAlign: 'center', padding: '3rem 1.5rem', background: '#ffffff', borderRadius: '14px', border: '1px dashed var(--color-border)' }}>
-            <GraduationCap size={32} style={{ color: 'var(--color-text-subtle)', marginBottom: '0.75rem' }} />
-            <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--color-text-main)' }}>Sin docentes registrados</h3>
-            <p style={{ margin: 0, color: 'var(--color-text-muted)' }}>No se encontraron registros de docentes activos en la base de datos.</p>
-          </div>
-        )}
-
         {/* Grid de Tarjetas de Docentes */}
         {people.length > 0 && (
           <div className="faculty-cards-grid">
@@ -168,4 +159,5 @@ export default function FacultySection({
     </section>
   );
 }
+
 

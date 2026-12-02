@@ -172,14 +172,10 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
         modules: (mod.materias || []).map((m, mIdx) => {
           const matObj = m.materia || m;
           const pivot = m.pivot || {};
-          const creditos = pivot.creditos ?? m.creditos ?? matObj.creditos ?? null;
-          const horas = pivot.carga_horaria ?? m.carga_horaria ?? matObj.carga_horaria ?? null;
           return {
             id: matObj.id_mat || m.id_mat || mIdx,
             code: `MAT-${matObj.id_mat || (idx + 1) * 10 + mIdx}`,
             name: matObj.nombre_mat || matObj.nombre || `Materia #${matObj.id_mat || mIdx + 1}`,
-            credits: creditos,
-            hours: horas,
             desc: matObj.descripcion || null,
           };
         }),
@@ -193,14 +189,10 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
         modules: materiasDiplomado.map((m, mIdx) => {
           const matObj = m.materia || m;
           const pivot = m.pivot || {};
-          const creditos = pivot.creditos ?? m.creditos ?? matObj.creditos ?? null;
-          const horas = pivot.carga_horaria ?? m.carga_horaria ?? matObj.carga_horaria ?? null;
           return {
             id: matObj.id_mat || m.id_mat || mIdx,
             code: `DIP-${matObj.id_mat || mIdx + 1}`,
             name: matObj.nombre_mat || matObj.nombre || `Módulo #${matObj.id_mat || mIdx + 1}`,
-            credits: creditos,
-            hours: horas,
             desc: matObj.descripcion || null,
           };
         }),
@@ -280,7 +272,6 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
       duration: edicionActiva?.duracion || null,
       horario: edicionActiva?.horario || null,
       modality: edicionActiva?.modalidad_titulacion || null,
-      credits: edicionActiva?.creditos || null,
       modalidad_titulacion: edicionActiva?.modalidad_titulacion || null,
       requisitos_admision: edicionActiva?.requisitos || null,
       convocatoria: edicionActiva?.convocatoria || rawProgram.enlace_pdf_programa || null,
@@ -795,196 +786,22 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
           {/* ── COLUMNA IZQUIERDA ── */}
           <main style={{ minWidth: 0 }}>
 
-            {/* ════ TAB 1: PERFIL ACADÉMICO (Solo campos editables de la BD) ════ */}
+            {/* ════ TAB 1: PERFIL Y ACCESO A ADMISIÓN ════ */}
             {activeTab === 'perfil' && (
-              <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                
-                {/* 1.1 Descripción General del Programa */}
-                <article style={{
-                  background: '#FFFFFF',
-                  borderRadius: '12px',
-                  border: '1.5px solid #E2E8F0',
-                  padding: '1.75rem',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid #E2E8F0' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Info size={20} />
-                    </div>
-                    <div>
-                      <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A' }}>
-                        Descripción General del Programa
-                      </h3>
-                      <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.82rem', color: '#64748B' }}>
-                        Contenido institucional administrado para el programa
-                      </p>
-                    </div>
-                  </div>
-
-                  <div style={{
-                    background: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '8px',
-                    padding: '1.35rem 1.5rem',
-                    fontSize: '0.96rem',
-                    color: '#334155',
-                    lineHeight: 1.75,
-                    whiteSpace: 'pre-line',
-                  }}>
-                    {prog.description || (
-                      <span style={{ color: '#94A3B8', fontStyle: 'italic' }}>
-                        No se ha registrado una descripción general en el panel de administración.
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Clasificación académica */}
-                  {(prog.mencion || prog.area) && (
-                    <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-                      {prog.mencion && (
-                        <div style={{ background: '#F1F5F9', border: '1px solid #CBD5E1', borderRadius: '6px', padding: '0.45rem 0.85rem', fontSize: '0.84rem', color: '#0F172A', fontWeight: 700 }}>
-                          Mención Oficial: <span style={{ color: '#2563EB' }}>{prog.mencion}</span>
-                        </div>
-                      )}
-                      {prog.area && (
-                        <div style={{ background: '#F1F5F9', border: '1px solid #CBD5E1', borderRadius: '6px', padding: '0.45rem 0.85rem', fontSize: '0.84rem', color: '#0F172A', fontWeight: 700 }}>
-                          Área de Conocimiento: <span style={{ color: '#059669' }}>{prog.area}</span>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </article>
-
-                {/* 1.2 Perfil del Aspirante (Solo lo registrado en BD) */}
-                <article style={{
-                  background: '#FFFFFF',
-                  borderRadius: '12px',
-                  border: '1.5px solid #E2E8F0',
-                  padding: '1.75rem',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid #E2E8F0' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: '#ECFDF5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Compass size={20} />
-                    </div>
-                    <div>
-                      <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A' }}>
-                        Perfil del Aspirante
-                      </h3>
-                      <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.82rem', color: '#64748B' }}>
-                        Requisitos de formación previa y perfil de ingreso definido por administración
-                      </p>
-                    </div>
-                  </div>
-
-                  <div style={{
-                    background: '#F0FDF4',
-                    border: '1px solid #BBF7D0',
-                    borderRadius: '8px',
-                    padding: '1.35rem 1.5rem',
-                    fontSize: '0.96rem',
-                    color: '#166534',
-                    lineHeight: 1.75,
-                    whiteSpace: 'pre-line',
-                  }}>
-                    {prog.perfil_aspirante || (
-                      <span style={{ color: '#94A3B8', fontStyle: 'italic' }}>
-                        Perfil del aspirante no registrado en el panel de administración.
-                      </span>
-                    )}
-                  </div>
-                </article>
-
-                {/* 1.3 Perfil del Egresado (Solo lo registrado en BD) */}
-                <article style={{
-                  background: '#FFFFFF',
-                  borderRadius: '12px',
-                  border: '1.5px solid #E2E8F0',
-                  padding: '1.75rem',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid #E2E8F0' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '8px', background: '#F5F3FF', color: '#7C3AED', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <GraduationCap size={20} />
-                    </div>
-                    <div>
-                      <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A' }}>
-                        Perfil del Egresado
-                      </h3>
-                      <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.82rem', color: '#64748B' }}>
-                        Competencias y capacidades registradas para el egresado
-                      </p>
-                    </div>
-                  </div>
-
-                  <div style={{
-                    background: '#FAF5FF',
-                    border: '1px solid #E9D5FF',
-                    borderRadius: '8px',
-                    padding: '1.35rem 1.5rem',
-                    fontSize: '0.96rem',
-                    color: '#581C87',
-                    lineHeight: 1.75,
-                    whiteSpace: 'pre-line',
-                  }}>
-                    {prog.perfil_egreso || (
-                      <span style={{ color: '#94A3B8', fontStyle: 'italic' }}>
-                        Perfil del egresado no registrado en el panel de administración.
-                      </span>
-                    )}
-                  </div>
-                </article>
-
-                {/* 1.4 Modalidad de Titulación y Resolución PDF */}
-                {(prog.modalidad_titulacion || prog.enlace_pdf_programa) && (
-                  <article style={{
-                    background: '#FFFFFF',
-                    borderRadius: '12px',
-                    border: '1.5px solid #E2E8F0',
-                    padding: '1.5rem',
-                    boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    flexWrap: 'wrap',
-                    gap: '1rem',
-                  }}>
-                    <div>
-                      <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0F172A' }}>
-                        Modalidad de Titulación
-                      </h4>
-                      <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>
-                        {prog.modalidad_titulacion || 'Modalidad de titulación según reglamento de posgrado.'}
-                      </p>
-                    </div>
-
-                    {directDownloadGuia && (
-                      <a
-                        href={directDownloadGuia}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          background: '#F1F5F9',
-                          border: '1.5px solid #CBD5E1',
-                          color: '#0F172A',
-                          borderRadius: '6px',
-                          padding: '0.65rem 1.15rem',
-                          fontSize: '0.85rem',
-                          fontWeight: 800,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.45rem',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        <ExternalLink size={15} color="#2563EB" />
-                        <span>Ver Documento / Resolución PDF</span>
-                      </a>
-                    )}
-                  </article>
-                )}
-
-              </div>
+              <section className="program-enroll-card animate-fade-in" aria-labelledby="program-enroll-title">
+                <span className="program-enroll-card__eyebrow">Convocatoria abierta</span>
+                <h2 id="program-enroll-title">Inscríbete ahora</h2>
+                <div className="program-enroll-card__actions">
+                  <button type="button" className="program-enroll-card__admission" onClick={() => onNavigateToAdmission?.(prog.id || prog.id_programa || programId)}>
+                    <Info size={17} aria-hidden="true" />
+                    <span>Más información</span>
+                  </button>
+                  <a className="program-enroll-card__whatsapp" href={whatsappUrl || undefined} aria-disabled={!whatsappUrl} target="_blank" rel="noreferrer">
+                    <MessageCircle size={17} aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </section>
             )}
 
             {/* ════ TAB 2: MATERIAS Y MALLA CURRICULAR (Solo de la BD) ════ */}
@@ -1115,18 +932,6 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                                 </h4>
                               </div>
 
-                              <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                                {materia.credits != null && (
-                                  <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#1E293B', background: '#F1F5F9', padding: '0.2rem 0.55rem', borderRadius: '4px' }}>
-                                    {materia.credits} Créditos
-                                  </span>
-                                )}
-                                {materia.hours != null && (
-                                  <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#059669', background: '#ECFDF5', padding: '0.2rem 0.55rem', borderRadius: '4px' }}>
-                                    {materia.hours} horas
-                                  </span>
-                                )}
-                              </div>
                             </div>
 
                             {materia.desc && (
@@ -1674,3 +1479,4 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
     </div>
   );
 };
+

@@ -471,7 +471,7 @@ export const ProgramEditorFixed = ({
 
           <Grupo
             titulo="Descripción y perfiles académicos"
-            descripcion="Contenido institucional propio del programa."
+            descripcion="Estos datos se guardan en el registro del programa y se muestran en la pestaña Perfil Académico de la ficha pública."
           >
             <div
               style={{

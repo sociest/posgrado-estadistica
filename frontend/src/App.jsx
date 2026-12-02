@@ -10,6 +10,7 @@ import { FeaturedPrograms } from './components/home/FeaturedPrograms';
 import { KpiSection } from './components/home/KpiSection';
 import { ImpactSection } from './components/home/ImpactSection';
 import { EventsSection } from './components/home/EventsSection';
+import SocialNetworksSection from './components/home/SocialNetworksSection';
 import { MasterBannerPopup } from './components/common/MasterBannerPopup';
 
 const InstitutionView = lazy(() => import('./components/institution/InstitutionView').then((m) => ({ default: m.InstitutionView })));
@@ -155,6 +156,7 @@ const MainApp = () => {
             <HeroSection onNavigate={setCurrentTab} onFilterPrograms={handleFilterPrograms} />
             <PromotionalBannerSection onSelectProgram={handleOpenProgramDetail} />
             <FeaturedPrograms onSelectProgram={handleOpenProgramDetail} onNavigateToAdmission={handleNavigateToAdmission} />
+            <SocialNetworksSection />
             <KpiSection />
             <ImpactSection
               onExplorePrograms={() => { setCurrentTab('programas'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}

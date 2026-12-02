@@ -1023,9 +1023,6 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                               <p className="program-faculty-card__bio" style={{ maxWidth: '34ch', margin: '0.15rem auto 0.9rem', color: '#56677a', fontSize: '0.87rem', lineHeight: 1.6, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, overflow: 'hidden' }}>
                                 {doc.bio}
                               </p>
-                            <button type="button" className="program-faculty-card__details" onClick={() => setSelectedFaculty({ ...doc, palette })}>
-                              Ver descripción
-                            </button>
                               <button type="button" className="program-faculty-card__details" onClick={() => setSelectedFaculty({ ...doc, palette })} style={{ marginTop: 'auto', padding: '0.55rem 0.8rem', border: `1px solid ${palette.accent}`, borderRadius: 9, background: palette.soft, color: palette.accent, font: 'inherit', fontSize: '0.82rem', fontWeight: 800, cursor: 'pointer' }}>
                                 Ver descripción completa
                               </button>
@@ -1045,21 +1042,12 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                 )}
 
                 {selectedFaculty && createPortal(
-                  <div className="program-faculty-modal" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedFaculty(null); }}>
-                    <section className="program-faculty-modal__panel" role="dialog" aria-modal="true" aria-labelledby="program-faculty-modal-title" style={{ '--faculty-accent': selectedFaculty.palette.accent, '--faculty-soft': selectedFaculty.palette.soft }}>
-                      <button type="button" className="program-faculty-modal__close" aria-label="Cerrar descripción" onClick={() => setSelectedFaculty(null)}>×</button>
-                      <div className="program-faculty-card__portrait">
-                        {selectedFaculty.avatar ? <img src={selectedFaculty.avatar} alt={`Fotografía de ${selectedFaculty.name}`} /> : <span aria-hidden="true">{initialsFromName(selectedFaculty.name) || 'D'}</span>}
                   <div className="program-faculty-modal" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedFaculty(null); }} style={{ position: 'fixed', zIndex: 1200, inset: 0, display: 'grid', placeItems: 'center', padding: '1rem', boxSizing: 'border-box', background: 'rgba(8, 20, 34, 0.68)', backdropFilter: 'blur(4px)', overflowY: 'auto' }}>
                     <section className="program-faculty-modal__panel" role="dialog" aria-modal="true" aria-labelledby="program-faculty-modal-title" style={{ '--faculty-accent': selectedFaculty.palette.accent, '--faculty-soft': selectedFaculty.palette.soft, position: 'relative', display: 'flex', width: 'min(100%, 640px)', maxHeight: 'min(86vh, 780px)', flexDirection: 'column', alignItems: 'center', gap: '0.7rem', overflowY: 'auto', boxSizing: 'border-box', padding: '2rem clamp(1.25rem, 4vw, 2.5rem)', border: `1px solid ${selectedFaculty.palette.soft}`, borderRadius: 20, background: '#fff', boxShadow: '0 28px 80px rgba(0, 0, 0, 0.3)', textAlign: 'center' }}>
                       <button type="button" className="program-faculty-modal__close" aria-label="Cerrar descripción" onClick={() => setSelectedFaculty(null)} style={{ position: 'absolute', top: '0.65rem', right: '0.8rem', width: '2.5rem', height: '2.5rem', border: 0, borderRadius: '50%', background: '#eef2f6', color: '#26384a', fontSize: '1.7rem', lineHeight: 1, cursor: 'pointer' }}>×</button>
                       <div className="program-faculty-card__portrait" style={{ display: 'grid', width: 104, height: 104, flex: '0 0 auto', marginBottom: '0.25rem', overflow: 'hidden', placeItems: 'center', border: '4px solid #fff', borderRadius: '50%', background: `linear-gradient(140deg, ${selectedFaculty.palette.accent}, #13243a)`, color: '#fff', fontSize: '2rem', fontWeight: 900 }}>
                         {selectedFaculty.avatar ? <img src={selectedFaculty.avatar} alt={`Fotografía de ${selectedFaculty.name}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <span aria-hidden="true">{initialsFromName(selectedFaculty.name) || 'D'}</span>}
                       </div>
-                      <h2 id="program-faculty-modal-title">{selectedFaculty.name}</h2>
-                      {selectedFaculty.specialty && <span className="program-faculty-card__specialty">{selectedFaculty.specialty}</span>}
-                      {selectedFaculty.degree && <span className="program-faculty-card__degree">{selectedFaculty.degree}</span>}
-                      <p className="program-faculty-modal__description">{selectedFaculty.bio}</p>
                       <h2 id="program-faculty-modal-title" style={{ maxWidth: '100%', margin: 0, color: '#17283b', fontSize: '1.45rem', overflowWrap: 'anywhere' }}>{selectedFaculty.name}</h2>
                       {selectedFaculty.specialty && <span className="program-faculty-card__specialty" style={{ display: 'inline-flex', padding: '0.28rem 0.65rem', borderRadius: 999, background: selectedFaculty.palette.soft, color: selectedFaculty.palette.accent, fontSize: '0.78rem', fontWeight: 750 }}>{selectedFaculty.specialty}</span>}
                       {selectedFaculty.degree && <span className="program-faculty-card__degree" style={{ display: 'inline-flex', padding: '0.32rem 0.72rem', borderRadius: 999, background: selectedFaculty.palette.soft, color: selectedFaculty.palette.accent, fontSize: '0.78rem', fontWeight: 800 }}>{selectedFaculty.degree}</span>}
@@ -1523,3 +1511,4 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
     </div>
   );
 };
+

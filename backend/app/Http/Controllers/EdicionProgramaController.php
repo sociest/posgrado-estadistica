@@ -22,6 +22,9 @@ class EdicionProgramaController extends Controller
             'programa',
         ])
             ->where('estado', 'Abierta')
+            ->whereHas('programa', function ($consulta) {
+                $consulta->where('activo', true);
+            })
             ->orderBy('fecha_inicio', 'asc')
             ->get();
 

@@ -216,12 +216,10 @@ export default function MallasCurricularesPanel({ programas = [], onMallasChange
     return <div style={{ display: 'grid', gap: 9, marginTop: 12 }}>
       {items.length === 0 && <p style={{ color: 'var(--color-text-muted)' }}>{vistaEliminados ? 'No hay materias eliminadas en este apartado.' : 'No hay materias activas asignadas.'}</p>}
       {items.map(mat => {
-        const creditos = mat.creditos === 0 || mat.creditos === '0' ? 'No registrados' : mat.creditos;
         return <div key={mat.id_mat} style={{ padding: 13, border: '1px solid var(--color-border)', borderRadius: 9, background: '#f8fafc' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ minWidth: 0 }}><strong>{mat.nombre_mat}</strong>
             {mat.descripcion.trim() && <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>{mat.descripcion}</div>}
-            <div style={{ fontSize: 12, marginTop: 6 }}>Créditos: <strong>{creditos}</strong></div>
           </div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
             {!vistaEliminados && boton(() => abrirMateria('editar', modulo, mat), 'Editar', Edit2, !esActivo(mat.activo))}
@@ -332,7 +330,6 @@ export default function MallasCurricularesPanel({ programas = [], onMallasChange
           <label className="form-label">Nombre de la materia</label><input className="form-input" required maxLength={150} value={formMateria.nombre_mat} onChange={e => setFormMateria({ ...formMateria, nombre_mat: e.target.value })} />
           <label className="form-label" style={{ marginTop: 12 }}>Descripción</label><textarea rows={3} className="form-textarea" value={formMateria.descripcion} onChange={e => setFormMateria({ ...formMateria, descripcion: e.target.value })} />
         </>}
-        {modalMateria !== 'crear' && <label className="form-label" style={{ marginTop: 12 }}>Créditos<input type="number" min="1" required className="form-input" value={formMateria.creditos} onChange={e => setFormMateria({ ...formMateria, creditos: e.target.value })} /></label>}
         <div style={{ display: 'flex', gap: 10, justifyContent: 'end', marginTop: 20 }}>{boton(() => setModalMateria(null), 'Cancelar', X)}<button className="btn btn-primary" disabled={guardando || (modalMateria === 'asignar' && materiasCompatibles.length === 0)} type="submit"><Save size={16}/> Guardar</button></div>
       </form></div></div>}
   </section>;

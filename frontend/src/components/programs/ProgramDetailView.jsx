@@ -786,22 +786,22 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
           {/* ── COLUMNA IZQUIERDA ── */}
           <main style={{ minWidth: 0 }}>
 
-            {/* ════ TAB 1: PERFIL Y ACCESO A ADMISIÓN ════ */}
-            {activeTab === 'perfil' && (
-              <section className="program-enroll-card animate-fade-in" aria-labelledby="program-enroll-title">
-                <span className="program-enroll-card__eyebrow">Convocatoria abierta</span>
-                <h2 id="program-enroll-title">Inscríbete ahora</h2>
-                <div className="program-enroll-card__actions">
-                  <button type="button" className="program-enroll-card__admission" onClick={() => onNavigateToAdmission?.(prog.id || prog.id_programa || programId)}>
-                    <Info size={17} aria-hidden="true" />
-                    <span>Más información</span>
-                  </button>
-                  <a className="program-enroll-card__whatsapp" href={whatsappUrl || undefined} aria-disabled={!whatsappUrl} target="_blank" rel="noreferrer">
-                    <MessageCircle size={17} aria-hidden="true" />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-              </section>
+            {/* ════ TAB 1: PERFIL DE EGRESO ════ */}
+            {activeTab === 'perfil' && prog.perfil_egreso && (
+              <article className="animate-fade-in" style={{
+                padding: 'clamp(1.25rem, 3vw, 2rem)',
+                border: '1px solid #dce5ed',
+                borderRadius: 14,
+                background: '#ffffff',
+                boxShadow: '0 8px 24px -22px rgba(15, 35, 55, 0.4)',
+              }}>
+                <h2 style={{ margin: '0 0 0.85rem', color: '#142538', fontSize: '1.35rem', fontWeight: 850 }}>
+                  Perfil de egreso
+                </h2>
+                <p style={{ margin: 0, color: '#475569', fontSize: '1rem', lineHeight: 1.75, whiteSpace: 'pre-line' }}>
+                  {prog.perfil_egreso}
+                </p>
+              </article>
             )}
 
             {/* ════ TAB 2: MATERIAS Y MALLA CURRICULAR (Solo de la BD) ════ */}

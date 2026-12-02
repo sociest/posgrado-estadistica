@@ -1,6 +1,6 @@
 import React from 'react';
-import carreraBanner from '../../assets/images/social/carrera-facebook-banner.webp';
-import posgradoBanner from '../../assets/images/social/posgrado-facebook-banner.webp';
+import carreraBanner from '../../assets/images/carrera-facebook-banner.webp';
+import posgradoBanner from '../../assets/images/posgrado-facebook-banner.webp';
 import './SocialNetworksSection.css';
 
 const FacebookIcon = () => (

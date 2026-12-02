@@ -19,9 +19,10 @@ const socialNetworks = [
     Icon: FacebookIcon,
     tag: 'Novedades y convocatorias',
     posts: [
-      { title: 'Convocatorias', copy: 'Mantente al día con las nuevas oportunidades de formación.', art: 'call' },
-      { title: 'Vida académica', copy: 'Actividades, investigación y comunidad universitaria.', art: 'campus' },
-      { title: 'Posgrados UMSA', copy: 'Da el siguiente paso en tu desarrollo profesional.', art: 'data' },
+      { title: 'Convocatorias', copy: 'Explora esta publicación de nuestra página.', art: 'call', url: 'https://www.facebook.com/share/p/1FZhnkbahL/' },
+      { title: 'Novedades', copy: 'Conoce más en la publicación de Facebook.', art: 'campus', url: 'https://www.facebook.com/share/v/1YQfmhrNgV/' },
+      { title: 'Vida académica', copy: 'Una mirada a las actividades de la institución.', art: 'data', url: 'https://www.facebook.com/share/1DZZ7X8cxv/' },
+      { title: 'Posgrados UMSA', copy: 'Descubre esta publicación en Facebook.', art: 'call', url: 'https://www.facebook.com/share/p/1A7Q3eMa1a/' },
     ],
   },
   {
@@ -33,9 +34,9 @@ const socialNetworks = [
     Icon: InstagramIcon,
     tag: 'Historias de nuestra comunidad',
     posts: [
-      { title: 'Inscripciones abiertas', copy: 'Conoce la oferta académica de esta gestión.', art: 'inscripcion' },
-      { title: 'Ciencia de datos', copy: 'Estadística aplicada para comprender y transformar.', art: 'ciencia' },
-      { title: 'Comunidad UMSA', copy: 'Aprendemos, investigamos y crecemos juntos.', art: 'comunidad' },
+      { title: 'Comunidad UMSA', copy: 'Mira esta publicación en Instagram.', art: 'comunidad', url: 'https://www.instagram.com/p/Conr4AwsKqk/?lqvp=MXhiZnNub2wyenMzbA==' },
+      { title: 'Vida académica', copy: 'Descubre más historias de la comunidad.', art: 'ciencia', url: 'https://www.instagram.com/estadisticaumsa?lqvp=c3ppYjFjaWo3amF0' },
+      { title: 'Posgrados UMSA', copy: 'Visita el perfil y conoce sus novedades.', art: 'inscripcion', url: 'https://www.instagram.com/estadisticaumsa?lqvp=c3ppYjFjaWo3amF0' },
     ],
   },
 ];
@@ -59,18 +60,19 @@ function NetworkCard({ network }) {
           <span aria-hidden="true">↗</span>
         </a>
         <div className="social-promo-card__feed-head">
-          <span>{network.tag}</span><span>Una mirada a nuestras redes</span>
+          <span>{network.tag}</span><span>Selecciona una tarjeta para visitar</span>
         </div>
         <div className="social-promo-card__feed">
           {network.posts.map((post) => (
-            <div className={`social-promo-post social-promo-post--${post.art}`} key={post.title}>
+            <a className={`social-promo-post social-promo-post--${post.art}`} href={post.url} target="_blank" rel="noopener noreferrer" key={post.title} aria-label={`${post.title}: abrir en ${network.name}`}>
               <div className="social-promo-post__art" role="img" aria-label={`Vista gráfica: ${post.title}`}>
                 <span className="social-promo-post__eyebrow">Posgrado UMSA</span>
                 <strong>{post.title}</strong>
                 <span className="social-promo-post__mark" aria-hidden="true">EST</span>
               </div>
               <p>{post.copy}</p>
-            </div>
+              <span className="social-promo-post__link">Ver publicación <span aria-hidden="true">↗</span></span>
+            </a>
           ))}
         </div>
       </div>
@@ -90,7 +92,7 @@ export default function SocialNetworksSection() {
         <div className="social-promo__grid">
           {socialNetworks.map((network) => <NetworkCard key={network.name} network={network} />)}
         </div>
-        <p className="social-promo__note">Vistas ilustrativas. Visita nuestras páginas para consultar sus publicaciones.</p>
+        <p className="social-promo__note">Las tarjetas son una vista gráfica de muestra y abren los enlaces compartidos en una nueva pestaña.</p>
       </div>
     </section>
   );

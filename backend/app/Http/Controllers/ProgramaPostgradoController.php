@@ -30,13 +30,17 @@ class ProgramaPostgradoController extends Controller
 
         $programas = ProgramaPostgrado::query()
             ->where('activo', true)
+            ->whereHas('ediciones', function ($consulta) use ($estados) {
+                $consulta->whereIn('estado', $estados);
+            })
             ->with([
                 'maestria',
                 'diplomado',
 
                 // Ediciones públicas u ordenadas
-                'ediciones' => function ($consulta) {
+                'ediciones' => function ($consulta) use ($estados) {
                     $consulta
+                        ->whereIn('estado', $estados)
                         ->with([
                             // Malla de la edicion.
                             'malla',

@@ -71,6 +71,7 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
   const [activeTab, setActiveTab] = useState('perfil');
   const [activeSemesterTab, setActiveSemesterTab] = useState(0);
   const [selectedMallaId, setSelectedMallaId] = useState(null);
+  const [selectedFaculty, setSelectedFaculty] = useState(null);
 
   // Cargar datos en vivo exclusivamente desde la base de datos (REST API Laravel)
   useEffect(() => {
@@ -205,6 +206,7 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
             id: idDoc,
             name: nombreCompleto,
             degree: doc.titulo_academico || null,
+            specialty: doc.especialidad || null,
             bio: doc.descripcion_profesional || null,
             avatar: doc.foto_url || doc.foto || null,
             bibliographyUrl: doc.bibliografia_url || null,
@@ -224,6 +226,7 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
               id: idDoc,
               name: nombreCompleto,
               degree: doc.titulo_academico || null,
+              specialty: doc.especialidad || null,
               bio: doc.descripcion_profesional || null,
               avatar: doc.foto_url || doc.foto || null,
               bibliographyUrl: doc.bibliografia_url || null,
@@ -1164,8 +1167,13 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                             )}
                           </div>
                           <h3 className="program-faculty-card__name">{doc.name}</h3>
+                          {doc.specialty && <span className="program-faculty-card__specialty">{doc.specialty}</span>}
                           {doc.degree && <span className="program-faculty-card__degree">{doc.degree}</span>}
-                          {doc.bio && <p className="program-faculty-card__bio">{doc.bio}</p>}
+                          {doc.bio && (
+                            <button type="button" className="program-faculty-card__details" onClick={() => setSelectedFaculty({ ...doc, palette })}>
+                              Ver descripción
+                            </button>
+                          )}
 
                           {doc.bibliographyUrl && (
                             <a className="program-faculty-card__link" href={doc.bibliographyUrl} target="_blank" rel="noreferrer">
@@ -1176,6 +1184,21 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                         </article>
                       );
                     })}
+                  </div>
+                )}
+
+                {selectedFaculty && (
+                  <div className="program-faculty-modal" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedFaculty(null); }}>
+                    <section className="program-faculty-modal__panel" role="dialog" aria-modal="true" aria-labelledby="program-faculty-modal-title" style={{ '--faculty-accent': selectedFaculty.palette.accent, '--faculty-soft': selectedFaculty.palette.soft }}>
+                      <button type="button" className="program-faculty-modal__close" aria-label="Cerrar descripción" onClick={() => setSelectedFaculty(null)}>×</button>
+                      <div className="program-faculty-card__portrait">
+                        {selectedFaculty.avatar ? <img src={selectedFaculty.avatar} alt={`Fotografía de ${selectedFaculty.name}`} /> : <span aria-hidden="true">{initialsFromName(selectedFaculty.name) || 'D'}</span>}
+                      </div>
+                      <h2 id="program-faculty-modal-title">{selectedFaculty.name}</h2>
+                      {selectedFaculty.specialty && <span className="program-faculty-card__specialty">{selectedFaculty.specialty}</span>}
+                      {selectedFaculty.degree && <span className="program-faculty-card__degree">{selectedFaculty.degree}</span>}
+                      <p className="program-faculty-modal__description">{selectedFaculty.bio}</p>
+                    </section>
                   </div>
                 )}
 

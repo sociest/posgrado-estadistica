@@ -1,0 +1,269 @@
+/* Shared responsive rules for public pages and the admin portal. */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+}
+
+body,
+#root {
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+table {
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .programs-catalog-grid-wrapper,
+  .convocatorias-grid-wrapper {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .programs-catalog-grid-wrapper > aside,
+  .convocatorias-grid-wrapper > aside {
+    position: static !important;
+    width: 100%;
+  }
+
+  .program-content-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .program-detail-aside {
+    position: static !important;
+  }
+
+  [style*="grid-template-columns: 1fr 1fr 1fr"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  [style*="grid-template-columns: 1fr 1.35fr"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .adm-content .data-table-container,
+  .adm-content .table-responsive,
+  .adm-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 1.5rem, 1200px);
+  }
+
+  .section-spacing {
+    padding-block: clamp(2rem, 7vw, 3rem);
+  }
+
+  .adm-content {
+    min-width: 0;
+    padding: 16px !important;
+  }
+
+  .adm-page-header,
+  .adm-card-header {
+    align-items: stretch;
+  }
+
+  .adm-page-actions {
+    width: 100%;
+  }
+
+  .adm-page-actions > button,
+  .adm-page-actions > a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .adm-card {
+    padding: 16px;
+  }
+
+  .adm-table-toolbar > * {
+    min-width: 0;
+  }
+
+  .program-modern-tabs-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .program-quick-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .program-detail-modal,
+  .modal-content-xl {
+    width: calc(100vw - 1.5rem) !important;
+    max-width: calc(100vw - 1.5rem) !important;
+    max-height: calc(100dvh - 1.5rem) !important;
+    overflow-y: auto;
+  }
+
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [style*="grid-template-columns: repeat(auto-fill, minmax(380px"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [style*="grid-template-columns: repeat(auto-fill, minmax(320px"] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)) !important;
+  }
+
+  [style*="width: 320px"] {
+    width: min(320px, calc(100vw - 1.5rem)) !important;
+    max-width: calc(100vw - 1.5rem) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 1.25rem, 1200px);
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 9vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 7vw, 1.9rem);
+    overflow-wrap: anywhere;
+  }
+
+  .section-header {
+    padding-inline: 0.25rem;
+  }
+
+  .adm-content {
+    padding: 12px !important;
+  }
+
+  .adm-topbar {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  .adm-topbar-search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .adm-topbar-user-info,
+  .adm-topbar-logo-text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .adm-toast {
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+
+  .adm-stats-grid,
+  .adm-form-grid,
+  .adm-form-grid-3 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .program-modern-tabs-bar {
+    display: none !important;
+  }
+
+  .program-mobile-tabs-bar {
+    display: block !important;
+  }
+
+  .program-quick-metrics {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .program-faculty__grid,
+  .docentes-grid-wrapper {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .program-faculty__header {
+    align-items: flex-start !important;
+  }
+
+  .program-faculty__count {
+    align-self: flex-start;
+  }
+
+  .program-faculty-modal__panel {
+    width: 100% !important;
+    max-height: calc(100dvh - 1.5rem) !important;
+    padding: 3.25rem 1.1rem 1.25rem !important;
+  }
+
+  .program-faculty-modal__description {
+    font-size: 0.94rem !important;
+  }
+
+  [style*="grid-template-columns: repeat(auto-fill, minmax(320px"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .modal-content,
+  .modal-content-xl {
+    width: calc(100vw - 1rem) !important;
+    max-width: calc(100vw - 1rem) !important;
+    max-height: calc(100dvh - 1rem) !important;
+    margin: 0.5rem !important;
+    overflow-y: auto !important;
+  }
+
+  .data-table-container,
+  .adm-table-wrap,
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .adm-content .data-table,
+  .adm-table {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 1rem);
+  }
+
+  .program-quick-metrics {
+    gap: 0.5rem !important;
+  }
+
+  .adm-content .btn,
+  .adm-content .adm-btn {
+    white-space: normal;
+  }
+}

@@ -74,10 +74,6 @@ function FacultyCard({ person, index }) {
         {person.office && <span className="directory-row__plain"><MapPin size={16} aria-label="Oficina" />{person.office}</span>}
         {!person.email && !person.phone && !person.office && <span className="directory-row__muted">Datos de contacto no registrados</span>}
       </address>
-      <div className="directory-row__location">
-        <span className="directory-row__label">Institución</span>
-        <span>{person.institution}</span>
-      </div>
       {person.bibliographyUrl && (
         <a href={person.bibliographyUrl} target="_blank" rel="noreferrer" className="directory-row__publication" title={`Ver producción científica de ${person.name}`}>
           Publicaciones <ExternalLink size={14} aria-hidden="true" />
@@ -172,3 +168,4 @@ export default function FacultySection({
     </section>
   );
 }
+

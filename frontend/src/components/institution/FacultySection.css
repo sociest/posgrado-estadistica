@@ -650,3 +650,22 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Fichas amplias para priorizar el retrato y la descripción académica. */
+.faculty-section .faculty-section__inner { width: min(100%, 88rem); }
+.faculty-section .faculty-header p { max-width: 78ch; font-size: 1.1rem; }
+.faculty-section .faculty-cards-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 1.4rem; }
+.faculty-section .faculty-card.faculty-directory-card { min-height: 300px; padding: 1.7rem; gap: 1.15rem; border-radius: 14px; box-shadow: 0 12px 30px -24px rgba(15, 35, 55, 0.38); }
+.faculty-section .faculty-card.faculty-directory-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -22px rgba(15, 35, 55, 0.4); }
+.faculty-section .faculty-row__photo { flex-basis: 112px; width: 112px; min-width: 112px; height: 112px; border-width: 3px; }
+.faculty-section .directory-row__identity { gap: 1rem; }
+.faculty-section .directory-row__identity h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
+.faculty-section .directory-row__role { font-size: 1.12rem; line-height: 1.55; }
+.faculty-section .directory-row__degree { font-size: 1rem; line-height: 1.55; }
+.faculty-section .directory-row__contact { margin-top: auto; font-size: 0.95rem; }
+@media (min-width: 1200px) { .faculty-section .faculty-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) and (max-width: 1199px) { .faculty-section .faculty-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .faculty-section .faculty-card.faculty-directory-card { min-height: 0; padding: 1.25rem; }
+  .faculty-section .faculty-row__photo { flex-basis: 88px; width: 88px; min-width: 88px; height: 88px; }
+}

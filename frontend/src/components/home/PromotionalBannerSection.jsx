@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, CalendarDays, MessageCircle, Users } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { programaService } from '../../services/programaService';
 import cienciaBanner from '../../assets/images/banner/banner_maestria_datos.png';
 import { useInstitutionWhatsApp } from '../../hooks/useInstitutionWhatsApp';
@@ -37,8 +37,6 @@ const titleCaseProgram = (name = '') => name
     const accents = { analisis: 'Análisis', estadistica: 'Estadística', economia: 'Economía', educacion: 'Educación', gestion: 'Gestión' };
     return accents[word] || word.charAt(0).toLocaleUpperCase('es') + word.slice(1);
   });
-
-const editionStatus = (edition) => meaningful(edition?.estado) || '';
 
 const scoreProgram = (program) => {
   const editions = program.ediciones || [];
@@ -80,35 +78,6 @@ export const PromotionalBannerSection = ({ onSelectProgram }) => {
     return () => { isMounted = false; };
   }, []);
 
-  const academicDetails = useMemo(() => {
-    const subjects = getSubjects(activeEdition);
-    const teachers = getTeachers(activeEdition);
-    const documented = targetProgram?.informacion_documentada || {};
-    const values = [];
-    const area = meaningful(targetProgram?.area_conocimiento || targetProgram?.area);
-    const summary = meaningful(targetProgram?.descripcion || targetProgram?.description);
-    const editionName = meaningful(activeEdition?.nombre_edicion);
-    const status = editionStatus(activeEdition);
-    const programMode = meaningful(targetProgram?.maestria?.tipo);
-    const requirements = meaningful(activeEdition?.requisitos);
-    const duration = meaningful(activeEdition?.duracion);
-    const schedule = meaningful(activeEdition?.horario);
-    if (area) values.push({ label: 'Área académica', value: area, icon: BookOpen });
-    if (editionName || status) values.push({ label: 'Edición', value: [editionName, status].filter(Boolean).join(' · '), icon: CalendarDays });
-    if (programMode) values.push({ label: 'Modalidad del programa', value: programMode, icon: BookOpen });
-    if (duration) values.push({ label: 'Duración', value: duration, icon: CalendarDays });
-    if (schedule) values.push({ label: 'Horario', value: schedule, icon: CalendarDays });
-    if (requirements) values.push({ label: 'Requisitos', value: requirements, icon: BookOpen });
-    if (subjects.length) values.push({ label: 'Asignaturas registradas', value: subjects.join(' · '), icon: BookOpen });
-    if (teachers.length) values.push({ label: 'Equipo docente', value: teachers.join(' · '), icon: Users });
-    const description = summary || (subjects.length
-      ? `La malla curricular registrada incluye ${subjects.join(', ')}.`
-      : teachers.length
-        ? `La edición cuenta con ${teachers.length} docentes registrados en la base académica.`
-        : 'Consulta la información académica disponible para esta maestría.');
-    return { description, values, mission: meaningful(documented.mision) };
-  }, [activeEdition, targetProgram]);
-
   const handleRedirect = () => {
     const pid = targetProgram?.id_programa ?? targetProgram?.id;
     if (!pid) return;
@@ -120,7 +89,6 @@ export const PromotionalBannerSection = ({ onSelectProgram }) => {
   };
 
   const programTitle = titleCaseProgram(meaningful(targetProgram?.nombre_programa || targetProgram?.title) || 'Oferta de Maestría');
-  const programType = (targetProgram?.tipo_programa || targetProgram?.type || '').toLowerCase().includes('maestr') ? 'Maestría' : 'Diplomado';
   const whatsappUrl = useInstitutionWhatsApp(`Hola, deseo información sobre ${programTitle}${activeEdition?.nombre_edicion ? `, ${activeEdition.nombre_edicion}` : ''}.`);
 
   return (
@@ -192,69 +160,9 @@ export const PromotionalBannerSection = ({ onSelectProgram }) => {
             color: '#ffffff',
           }}
         >
-          {/* Encabezado */}
-          <div>
-            <p
-              style={{
-                fontSize: '0.78rem',
-                fontWeight: 800,
-                letterSpacing: '0.15em',
-                textTransform: 'uppercase',
-                color: '#93c5fd',
-                margin: '0 0 0.35rem 0',
-              }}
-            >
-              {programType} · UMSA · Facultad de Ciencias Puras y Naturales · Carrera de Estadística
-            </p>
-            <h2
-              style={{
-                fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)',
-                fontWeight: 900,
-                color: '#ffffff',
-                margin: 0,
-                lineHeight: 1.15,
-                letterSpacing: '-0.025em',
-              }}
-            >
-              {programTitle}
-            </h2>
-            <p
-              style={{
-                fontSize: '0.92rem',
-                color: '#93c5fd',
-                margin: '0.25rem 0 0 0',
-                fontWeight: 700,
-              }}
-            >
-              {activeEdition ? [meaningful(activeEdition.nombre_edicion), editionStatus(activeEdition)].filter(Boolean).join(' — ') || 'Edición académica vigente' : 'Oferta académica de posgrado'}
-            </p>
-          </div>
-
-          {/* Párrafo descriptivo alineado al nuevo afiche */}
-          <p
-            style={{
-              fontSize: '0.92rem',
-              color: '#e2e8f0',
-              lineHeight: 1.6,
-              margin: 0,
-              maxWidth: '68ch',
-            }}
-          >
-            {academicDetails.description}
-          </p>
-
-          {academicDetails.values.length > 0 && (
-            <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.8rem 1.5rem', margin: '0.15rem 0 0' }}>
-              {academicDetails.values.map(({ label, value, icon: Icon }) => (
-                <div key={label} style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '0.18rem' }}>
-                  <dt style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', margin: 0, color: '#93c5fd', fontSize: '0.7rem', fontWeight: 750, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    <Icon size={14} aria-hidden="true" />{label}
-                  </dt>
-                  <dd style={{ margin: 0, color: '#e2e8f0', fontSize: '0.82rem', lineHeight: 1.5 }}>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)', fontWeight: 900, color: '#ffffff', margin: 0, lineHeight: 1.15 }}>
+            Inscríbete ahora
+          </h2>
 
           {/* Acciones principales */}
           <div
@@ -296,7 +204,7 @@ export const PromotionalBannerSection = ({ onSelectProgram }) => {
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              <span>Ver más información del {programType.toLocaleLowerCase('es')}</span>
+              <span>Más información</span>
               <ArrowRight size={15} />
             </button>
 

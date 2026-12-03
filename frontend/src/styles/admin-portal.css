@@ -909,3 +909,56 @@
     box-shadow: none;
   }
 }
+
+
+/*Correción de formularios*/
+
+/* ==============================================
+   FORMULARIOS DEL PANEL ADMINISTRATIVO
+   Usuarios y Defensas de Tesis
+   ============================================== */
+
+.adm-content .input-text {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+
+  background-color: #ffffff;
+  color: #0f172a;
+
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adm-content .input-text:focus {
+  outline: none;
+  border-color: #0f5a38;
+  box-shadow: 0 0 0 3px rgba(15, 90, 56, 0.12);
+}
+
+.adm-content .input-text::placeholder {
+  color: #94a3b8;
+}
+
+.adm-content textarea.input-text {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.adm-content select.input-text {
+  cursor: pointer;
+}
+
+.adm-content .input-text:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}

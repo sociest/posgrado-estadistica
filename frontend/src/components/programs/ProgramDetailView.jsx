@@ -232,27 +232,6 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
     return [];
   }, [mallaActiva]);
 
-
-    if (materiasDiplomado.length > 0) {
-      return [{
-        id: mallaActiva.id_malla || 1,
-        semester: mallaActiva.nombre_malla || 'Módulos del Diplomado',
-        modules: materiasDiplomado.map((m, mIdx) => {
-          const matObj = m.materia || m;
-          const pivot = m.pivot || {};
-          return {
-            id: matObj.id_mat || m.id_mat || mIdx,
-            code: `DIP-${matObj.id_mat || mIdx + 1}`,
-            name: matObj.nombre_mat || matObj.nombre || `Módulo #${matObj.id_mat || mIdx + 1}`,
-            desc: matObj.descripcion || null,
-          };
-        }),
-      }];
-    }
-
-    return [];
-  }, [mallaActiva]);
-
   // Planta docente exclusivamente de la base de datos
   const docentes = useMemo(() => {
     const docentesMap = new Map();

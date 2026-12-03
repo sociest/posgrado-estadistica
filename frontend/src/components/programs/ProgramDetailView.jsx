@@ -156,32 +156,82 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
     return String(rawProgram?.tipo_programa || rawProgram?.type || '').toLowerCase().includes('maestr');
   }, [rawProgram]);
 
-  // Currículum modular estructurado directamente desde la base de datos
+  
+  // Currículum modular: mostrar únicamente materias activas
   const curriculum = useMemo(() => {
     if (!mallaActiva) return [];
-    const modulos = Array.isArray(mallaActiva.modulos) ? mallaActiva.modulos : [];
+
+    const modulos = Array.isArray(mallaActiva.modulos)
+      ? mallaActiva.modulos
+      : [];
+
     const materiasDiplomado = Array.isArray(mallaActiva.materias_diplomado)
       ? mallaActiva.materias_diplomado
       : Array.isArray(mallaActiva.materiasDiplomado)
         ? mallaActiva.materiasDiplomado
         : [];
 
+    // Aceptar únicamente el estado activo desde Laravel.
+    const materiaEstaActiva = (m) => {
+      const materia = m.materia || m;
+
+      return (
+        materia.activo === true ||
+        materia.activo === 1 ||
+        materia.activo === '1'
+      );
+    };
+
     if (modulos.length > 0) {
       return modulos.map((mod, idx) => ({
         id: mod.id_mod || idx,
         semester: mod.nombre_mod || `Módulo ${idx + 1}`,
-        modules: (mod.materias || []).map((m, mIdx) => {
-          const matObj = m.materia || m;
-          const pivot = m.pivot || {};
-          return {
-            id: matObj.id_mat || m.id_mat || mIdx,
-            code: `MAT-${matObj.id_mat || (idx + 1) * 10 + mIdx}`,
-            name: matObj.nombre_mat || matObj.nombre || `Materia #${matObj.id_mat || mIdx + 1}`,
-            desc: matObj.descripcion || null,
-          };
-        }),
+
+        modules: (mod.materias || [])
+          .filter(materiaEstaActiva)
+          .map((m, mIdx) => {
+            const matObj = m.materia || m;
+
+            return {
+              id: matObj.id_mat || m.id_mat || mIdx,
+              code: `MAT-${matObj.id_mat || (idx + 1) * 10 + mIdx}`,
+              name:
+                matObj.nombre_mat ||
+                matObj.nombre ||
+                `Materia #${matObj.id_mat || mIdx + 1}`,
+              desc: matObj.descripcion || null,
+            };
+          }),
       }));
     }
+
+    if (materiasDiplomado.length > 0) {
+      return [{
+        id: mallaActiva.id_malla || 1,
+        semester:
+          mallaActiva.nombre_malla || 'Módulos del Diplomado',
+
+        modules: materiasDiplomado
+          .filter(materiaEstaActiva)
+          .map((m, mIdx) => {
+            const matObj = m.materia || m;
+
+            return {
+              id: matObj.id_mat || m.id_mat || mIdx,
+              code: `DIP-${matObj.id_mat || mIdx + 1}`,
+              name:
+                matObj.nombre_mat ||
+                matObj.nombre ||
+                `Módulo #${matObj.id_mat || mIdx + 1}`,
+              desc: matObj.descripcion || null,
+            };
+          }),
+      }];
+    }
+
+    return [];
+  }, [mallaActiva]);
+
 
     if (materiasDiplomado.length > 0) {
       return [{

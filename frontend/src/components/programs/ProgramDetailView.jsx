@@ -1171,10 +1171,9 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
               </div>
             )}
 
-            {/* ════ TAB 5: FECHAS Y HORARIOS (Solo de la BD, sin estáticos) ════ */}
+            {/* ════ TAB 5: FECHAS Y HORARIOS ════ */}
             {activeTab === 'fechas' && (
               <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                
                 <div style={{
                   background: 'linear-gradient(135deg, #991B1B 0%, #EF4444 100%)',
                   borderRadius: '12px',
@@ -1189,19 +1188,14 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                 }}>
                   <div>
                     <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: '0 0 0.35rem 0', color: '#FFFFFF' }}>
-                      Ediciones, Fechas y Horarios
+                      Fechas y Horarios
                     </h2>
                     <p style={{ fontSize: '0.88rem', margin: 0, color: '#FEE2E2' }}>
-                      Periodos académicos y turnos registrados en el panel de administración
+                      Consulta los periodos académicos y horarios del programa
                     </p>
                   </div>
-
-                  <span style={{ fontSize: '0.82rem', color: '#FFFFFF', background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.3)', padding: '0.35rem 0.75rem', borderRadius: '6px', fontWeight: 700 }}>
-                    {totalEdicionesCount} {totalEdicionesCount === 1 ? 'Edición Registrada' : 'Ediciones Registradas'}
-                  </span>
                 </div>
 
-                {/* Ediciones Registradas */}
                 <article style={{
                   background: '#FFFFFF',
                   borderRadius: '12px',
@@ -1213,97 +1207,38 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                     <CalendarDays size={22} color="#DC2626" />
                     <div>
                       <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A' }}>
-                        Versiones del Programa en Base de Datos
+                        Cronograma académico
                       </h3>
                       <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.82rem', color: '#64748B' }}>
-                        Fechas y estados administrados en el sistema
+                        Fechas y horarios del programa
                       </p>
                     </div>
                   </div>
 
-                  {prog.ediciones && prog.ediciones.length > 0 ? (
+                  {prog.ediciones?.some((edicion) => edicion.fecha_inicio || edicion.fecha_fin || edicion.horario) ? (
                     <div style={{ display: 'grid', gap: '1rem' }}>
-                      {prog.ediciones.map((edicion, eIdx) => {
-                        const isCurrent = edicion.id_edicion === prog.edicionActiva?.id_edicion;
-                        const estadoColor = edicion.estado === 'En Curso' ? '#059669' :
-                                           edicion.estado === 'Abierta' ? '#2563EB' :
-                                           edicion.estado === 'En Proceso' ? '#D97706' : '#64748B';
-                        const estadoBg = edicion.estado === 'En Curso' ? '#ECFDF5' :
-                                         edicion.estado === 'Abierta' ? '#EFF6FF' :
-                                         edicion.estado === 'En Proceso' ? '#FFFBEB' : '#F1F5F9';
-
+                      {prog.ediciones.filter((edicion) => edicion.fecha_inicio || edicion.fecha_fin || edicion.horario).map((edicion, eIdx) => {
+                        const tieneFechas = edicion.fecha_inicio || edicion.fecha_fin;
                         return (
                           <div
-                            key={edicion.id_edicion || eIdx}
+                            key={edicion.id_edicion || `${edicion.fecha_inicio || ''}-${edicion.fecha_fin || ''}-${eIdx}`}
                             style={{
-                              background: isCurrent ? '#F8FAFC' : '#FFFFFF',
-                              border: isCurrent ? '2px solid #CBD5E1' : '1px solid #E2E8F0',
+                              background: '#F8FAFC',
+                              border: '1px solid #E2E8F0',
                               borderRadius: '10px',
-                              padding: '1.35rem',
-                              boxShadow: isCurrent ? '0 4px 14px rgba(0,0,0,0.04)' : 'none',
+                              padding: '1rem 1.2rem',
                             }}
                           >
-                            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
-                              <div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                                  <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0F172A' }}>
-                                    {edicion.nombre_edicion || `Edición ${eIdx + 1}`}
-                                  </h4>
-                                  <span style={{ fontSize: '0.74rem', fontWeight: 800, color: estadoColor, background: estadoBg, padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
-                                    {edicion.estado || 'Activa'}
-                                  </span>
-                                  {isCurrent && (
-                                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#2563EB', background: '#EFF6FF', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
-                                      Edición Actual
-                                    </span>
-                                  )}
-                                </div>
-
-                                <div style={{ fontSize: '0.82rem', color: '#64748B', marginTop: '0.35rem' }}>
-                                  {edicion.fecha_inicio && edicion.fecha_fin ? (
-                                    <span>Periodo: <strong>{formatDate(edicion.fecha_inicio)}</strong> al <strong>{formatDate(edicion.fecha_fin)}</strong></span>
-                                  ) : (
-                                    <span>Periodo de fechas no especificado</span>
-                                  )}
-                                </div>
+                            {tieneFechas && (
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#334155', fontSize: '0.92rem', lineHeight: 1.5 }}>
+                                <CalendarDays size={16} color="#64748B" />
+                                <span><strong>Fechas:</strong> {edicion.fecha_inicio && formatDate(edicion.fecha_inicio)}{edicion.fecha_inicio && edicion.fecha_fin && ' al '}{edicion.fecha_fin && formatDate(edicion.fecha_fin)}</span>
                               </div>
-
-                              {edicion.duracion && (
-                                <div style={{ background: '#F1F5F9', padding: '0.35rem 0.75rem', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>
-                                  <Clock size={13} style={{ display: 'inline', marginRight: '0.3rem', verticalAlign: '-1px' }} />
-                                  {edicion.duracion}
-                                </div>
-                              )}
-                            </div>
-
-                            {/* Horario registrado */}
+                            )}
                             {edicion.horario && (
-                              <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.65rem 0.85rem', fontSize: '0.85rem', color: '#1E293B', marginBottom: '0.75rem' }}>
-                                <strong>Horario registrado:</strong> {edicion.horario}
-                              </div>
-                            )}
-
-                            {/* Descripción de la edición */}
-                            {edicion.descripcion && (
-                              <p style={{ margin: '0 0 0.85rem 0', fontSize: '0.85rem', color: '#475569', lineHeight: 1.55 }}>
-                                {edicion.descripcion}
-                              </p>
-                            )}
-
-                            {/* Convocatoria informativa de la edición, si está publicada */}
-                            {edicion.convocatoria && (
-                              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', paddingTop: '0.65rem', borderTop: '1px dashed #E2E8F0' }}>
-                                {edicion.convocatoria && (
-                                  <a
-                                    href={getDirectDownloadLink(edicion.convocatoria)}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: '#059669', fontWeight: 700, textDecoration: 'none' }}
-                                  >
-                                    <Download size={13} />
-                                    <span>Descargar Convocatoria de esta Edición</span>
-                                  </a>
-                                )}
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginTop: tieneFechas ? '0.55rem' : 0, color: '#334155', fontSize: '0.92rem', lineHeight: 1.5 }}>
+                                <Clock size={16} color="#64748B" />
+                                <span><strong>Horario:</strong> {edicion.horario}</span>
                               </div>
                             )}
                           </div>
@@ -1312,7 +1247,7 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                     </div>
                   ) : (
                     <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '1.5rem', color: '#64748B', textAlign: 'center' }}>
-                      No se han registrado ediciones ni cronogramas para este programa en el panel de administración.
+                      Las fechas y horarios de este programa aún no están disponibles.
                     </div>
                   )}
                 </article>

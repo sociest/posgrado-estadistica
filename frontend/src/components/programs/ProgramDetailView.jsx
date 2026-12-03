@@ -352,9 +352,6 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
   const directDownloadGuia = getDirectDownloadLink(prog.enlace_pdf_programa);
 
   const totalMateriasCount = progCurriculum.reduce((acc, sem) => acc + (sem.modules?.length || 0), 0);
-  const totalEdicionesCount = prog.ediciones?.length || 0;
-
-  // 5 Pestañas conectadas con los módulos de administración
   // Pestañas de información del programa
   const tabConfigs = [
     {
@@ -384,22 +381,9 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
       tag: docentesList.length > 0 ? `${docentesList.length} docentes` : null,
     },
     {
-      id: 'requisitos',
-      label: 'Requisitos & Admisión',
-      icon: FileText,
-      color: '#D97706',
-      gradient: 'linear-gradient(135deg, #92400E 0%, #F59E0B 100%)',
-      lightBg: '#FFFBEB',
-    },
-    {
       id: 'fechas',
-      label: 'Fechas y Horarios',
       label: 'Horarios, Fechas y Requisitos',
       icon: CalendarDays,
-      color: '#DC2626',
-      gradient: 'linear-gradient(135deg, #991B1B 0%, #EF4444 100%)',
-      lightBg: '#FEF2F2',
-      tag: totalEdicionesCount > 0 ? `${totalEdicionesCount} ${totalEdicionesCount === 1 ? 'edición' : 'ediciones'}` : null,
       color: '#267342',
       gradient: 'linear-gradient(135deg, #195630 0%, #267342 100%)',
       lightBg: '#E8F2EA',
@@ -1066,191 +1050,26 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
               </section>
             )}
 
-            {/* ════ TAB 4: REQUISITOS Y ADMISIÓN (Solo de la BD, sin estáticos) ════ */}
-            {activeTab === 'requisitos' && (
-              <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                
-                <div style={{
-                  background: 'linear-gradient(135deg, #92400E 0%, #F59E0B 100%)',
-                  borderRadius: '12px',
-                  padding: '1.6rem 1.8rem',
-                  color: '#FFFFFF',
-                  boxShadow: '0 6px 20px rgba(146,64,14,0.25)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '1rem',
-                }}>
-                  <div style={{ maxWidth: '580px' }}>
-                    <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: '0 0 0.35rem 0', color: '#FFFFFF' }}>
-                      Requisitos de Admisión
-                    </h2>
-                    <p style={{ fontSize: '0.88rem', margin: 0, color: '#FEF3C7', lineHeight: 1.5 }}>
-                      Información sobre requisitos del programa registrada por la administración
-                    </p>
-                  </div>
-
-                  {directDownloadConvocatoria && (
-                    <a
-                      href={directDownloadConvocatoria}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      download
-                      style={{
-                        background: '#FFFFFF',
-                        color: '#92400E',
-                        borderRadius: '8px',
-                        padding: '0.75rem 1.35rem',
-                        fontSize: '0.9rem',
-                        fontWeight: 800,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        textDecoration: 'none',
-                      }}
-                    >
-                      <Download size={16} />
-                      <span>Descargar Convocatoria (PDF)</span>
-                    </a>
-                  )}
-                </div>
-
-                {/* Requisitos Específicos de la BD */}
-                <article style={{
-                  background: '#FFFFFF',
-                  borderRadius: '12px',
-                  border: '1.5px solid #E2E8F0',
-                  padding: '1.75rem',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
-                    <FileText size={20} color="#D97706" />
-                    <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0F172A' }}>
-                      Requisitos Registrados en Administración
-                    </h3>
-                  </div>
-
-                  {prog.requisitos_admision ? (
-                    <div style={{
-                      background: '#FFFBEB',
-                      border: '1px solid #FDE68A',
-                      borderRadius: '8px',
-                      padding: '1.25rem 1.4rem',
-                      fontSize: '0.94rem',
-                      color: '#92400E',
-                      lineHeight: 1.75,
-                      whiteSpace: 'pre-line',
-                    }}>
-                      {prog.requisitos_admision}
-                    </div>
-                  ) : (
-                    <div style={{
-                      background: '#F8FAFC',
-                      border: '1px solid #E2E8F0',
-                      borderRadius: '8px',
-                      padding: '1.5rem',
-                      color: '#64748B',
-                      textAlign: 'center',
-                    }}>
-                      No se han registrado requisitos de admisión para esta edición en el panel de administración.
-                    </div>
-                  )}
-
-                  {/* Material informativo del programa */}
-                  <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid #E2E8F0' }}>
-                    {directDownloadConvocatoria && (
-                      <a
-                        href={directDownloadConvocatoria}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn btn-secondary"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-                      >
-                        <Download size={16} />
-                        <span>Descargar Convocatoria Oficial (PDF)</span>
-                      </a>
-                    )}
-                  </div>
-                </article>
-
-              </div>
-            )}
-
-            {/* ════ TAB 5: FECHAS Y HORARIOS ════ */}
-            {/* ════ TAB: HORARIOS, FECHAS Y REQUISITOS ════ */}
+            {/* Pestaña única: horarios, fechas y requisitos */}
             {activeTab === 'fechas' && (
-              <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                <div style={{
-                  background: 'linear-gradient(135deg, #991B1B 0%, #EF4444 100%)',
-                  background: 'linear-gradient(135deg, #195630 0%, #267342 100%)',
-                  borderRadius: '12px',
-                  padding: '1.6rem 1.8rem',
-                  color: '#FFFFFF',
-                  boxShadow: '0 6px 20px rgba(153,27,27,0.25)',
-                  boxShadow: '0 6px 20px rgba(25,86,48,0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '1rem',
-                }}>
-                  <div>
-                    <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: '0 0 0.35rem 0', color: '#FFFFFF' }}>
-                      Fechas y Horarios
-                      Horarios, Fechas y Requisitos
-                    </h2>
-                    <p style={{ fontSize: '0.88rem', margin: 0, color: '#FEE2E2' }}>
-                      Consulta los periodos académicos y horarios del programa
-                    <p style={{ fontSize: '0.88rem', margin: 0, color: '#E3F1E6' }}>
-                      Información académica y de admisión del programa
-                    </p>
-                  </div>
-                </div>
+              <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <header style={{ padding: '1.4rem 1.6rem', borderRadius: '12px', color: '#FFFFFF', background: 'linear-gradient(135deg, #195630 0%, #267342 100%)', boxShadow: '0 6px 20px rgba(25,86,48,.2)' }}>
+                  <h2 style={{ margin: '0 0 .35rem', fontSize: '1.35rem', fontWeight: 900, color: '#FFFFFF' }}>Horarios, Fechas y Requisitos</h2>
+                  <p style={{ margin: 0, color: '#E3F1E6', fontSize: '.9rem' }}>Información académica y de admisión del programa</p>
+                </header>
 
-                <article style={{
-                  background: '#FFFFFF',
-                  borderRadius: '12px',
-                  border: '1.5px solid #E2E8F0',
-                  padding: '1.75rem',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid #E2E8F0' }}>
-                    <CalendarDays size={22} color="#DC2626" />
-                    <div>
-                      <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0F172A' }}>
-                        Cronograma académico
-                      </h3>
-                      <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.82rem', color: '#64748B' }}>
-                        Fechas y horarios del programa
-                      </p>
-                    </div>
-                  </div>
-
-                  {prog.ediciones?.some((edicion) => edicion.fecha_inicio || edicion.fecha_fin || edicion.horario) ? (
-                    <div style={{ display: 'grid', gap: '1rem' }}>
-                      {prog.ediciones.filter((edicion) => edicion.fecha_inicio || edicion.fecha_fin || edicion.horario).map((edicion, eIdx) => {
-                        const tieneFechas = edicion.fecha_inicio || edicion.fecha_fin;
-                        return (
-                          <div
-                            key={edicion.id_edicion || `${edicion.fecha_inicio || ''}-${edicion.fecha_fin || ''}-${eIdx}`}
-                            style={{
-                              background: '#F8FAFC',
-                              border: '1px solid #E2E8F0',
-                              borderRadius: '10px',
-                              padding: '1rem 1.2rem',
-                            }}
-                          >
-                            {tieneFechas && (
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#334155', fontSize: '0.92rem', lineHeight: 1.5 }}>
-                                <CalendarDays size={16} color="#64748B" />
-                                <span><strong>Fechas:</strong> {edicion.fecha_inicio && formatDate(edicion.fecha_inicio)}{edicion.fecha_inicio && edicion.fecha_fin && ' al '}{edicion.fecha_fin && formatDate(edicion.fecha_fin)}</span>
                 {[
                   { id: 'horarios', title: 'Horarios', icon: Clock },
                   { id: 'fechas', title: 'Fechas', icon: CalendarDays },
                   { id: 'requisitos', title: 'Requisitos de admisión', icon: FileText },
                 ].map(({ id, title, icon: SectionIcon }) => {
                   const expanded = expandedSchedulePanels[id];
+                  const items = id === 'horarios'
+                    ? [...new Set((prog.ediciones || []).map((edicion) => edicion.horario).filter(Boolean))]
+                    : id === 'fechas'
+                      ? (prog.ediciones || []).filter((edicion) => edicion.fecha_inicio || edicion.fecha_fin)
+                      : (prog.requisitos_admision ? [prog.requisitos_admision] : []);
+
                   return (
                     <section key={id} style={{ overflow: 'hidden', border: '1px solid #D7E4DA', borderRadius: '12px', background: '#FFFFFF', boxShadow: '0 4px 16px rgba(25,86,48,.06)' }}>
                       <button
@@ -1265,51 +1084,21 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                         <ChevronDown size={19} color="#267342" style={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform .2s ease' }} />
                       </button>
                       <div id={`program-schedule-${id}`} hidden={!expanded} style={{ display: expanded ? 'grid' : 'none', gap: '.65rem', padding: '0 1.2rem 1.1rem' }}>
-                          {id === 'horarios' && (prog.ediciones || []).filter((edicion) => edicion.horario).length > 0 ? (
-                            [...new Set((prog.ediciones || []).map((edicion) => edicion.horario).filter(Boolean))].map((horario) => (
-                              <div key={horario} style={{ padding: '.8rem 1rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.5 }}>
-                                <strong>Horario:</strong> {horario}
-                              </div>
-                            )}
-                            {edicion.horario && (
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginTop: tieneFechas ? '0.55rem' : 0, color: '#334155', fontSize: '0.92rem', lineHeight: 1.5 }}>
-                                <Clock size={16} color="#64748B" />
-                                <span><strong>Horario:</strong> {edicion.horario}</span>
-                            ))
-                          ) : id === 'fechas' && (prog.ediciones || []).some((edicion) => edicion.fecha_inicio || edicion.fecha_fin) ? (
-                            (prog.ediciones || []).filter((edicion) => edicion.fecha_inicio || edicion.fecha_fin).map((edicion, index) => (
-                              <div key={edicion.id_edicion || `${edicion.fecha_inicio || ''}-${edicion.fecha_fin || ''}-${index}`} style={{ padding: '.8rem 1rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.5 }}>
-                                <strong>Fechas:</strong> {edicion.fecha_inicio && formatDate(edicion.fecha_inicio)}{edicion.fecha_inicio && edicion.fecha_fin && ' al '}{edicion.fecha_fin && formatDate(edicion.fecha_fin)}
-                              </div>
-                            )}
+                        {items.length > 0 ? items.map((item, index) => (
+                          <div key={id === 'horarios' ? item : item.id_edicion || `${item.fecha_inicio || ''}-${item.fecha_fin || ''}-${index}`} style={{ padding: '.85rem 1rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.6, whiteSpace: id === 'requisitos' ? 'pre-line' : 'normal' }}>
+                            {id === 'horarios' ? <><strong>Horario:</strong> {item}</> : id === 'fechas' ? <><strong>Fechas:</strong> {item.fecha_inicio && formatDate(item.fecha_inicio)}{item.fecha_inicio && item.fecha_fin && ' al '}{item.fecha_fin && formatDate(item.fecha_fin)}</> : item}
                           </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '1.5rem', color: '#64748B', textAlign: 'center' }}>
-                      Las fechas y horarios de este programa aún no están disponibles.
-                    </div>
-                  )}
-                </article>
-
-                            ))
-                          ) : id === 'requisitos' && prog.requisitos_admision ? (
-                            <div style={{ padding: '.9rem 1rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
-                              {prog.requisitos_admision}
-                            </div>
-                          ) : (
-                            <p style={{ margin: 0, padding: '.85rem 1rem', border: '1px solid #E5ECE6', borderRadius: '9px', background: '#FAFCFA', color: '#66756A' }}>
-                              {id === 'horarios' ? 'Los horarios aún no están disponibles.' : id === 'fechas' ? 'Las fechas aún no están disponibles.' : 'Los requisitos de admisión aún no están disponibles.'}
-                            </p>
-                          )}
+                        )) : (
+                          <p style={{ margin: 0, padding: '.85rem 1rem', border: '1px solid #E5ECE6', borderRadius: '9px', background: '#FAFCFA', color: '#66756A' }}>
+                            {id === 'horarios' ? 'Los horarios aún no están disponibles.' : id === 'fechas' ? 'Las fechas aún no están disponibles.' : 'Los requisitos de admisión aún no están disponibles.'}
+                          </p>
+                        )}
                       </div>
                     </section>
                   );
                 })}
               </div>
             )}
-
           </main>
 
           {/* ── COLUMNA DERECHA: AFICHE Y DATOS DE BD ── */}

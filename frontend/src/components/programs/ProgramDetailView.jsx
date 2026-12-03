@@ -71,6 +71,7 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
   const [errorMsg, setErrorMsg] = useState(null);
   const [activeTab, setActiveTab] = useState('perfil');
   const [activeSemesterTab, setActiveSemesterTab] = useState(0);
+  const [expandedSchedulePanels, setExpandedSchedulePanels] = useState({ horarios: true, fechas: true, requisitos: true });
   const [selectedMallaId, setSelectedMallaId] = useState(null);
   const [selectedFaculty, setSelectedFaculty] = useState(null);
 
@@ -354,6 +355,7 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
   const totalEdicionesCount = prog.ediciones?.length || 0;
 
   // 5 Pestañas conectadas con los módulos de administración
+  // Pestañas de información del programa
   const tabConfigs = [
     {
       id: 'perfil',
@@ -392,11 +394,15 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
     {
       id: 'fechas',
       label: 'Fechas y Horarios',
+      label: 'Horarios, Fechas y Requisitos',
       icon: CalendarDays,
       color: '#DC2626',
       gradient: 'linear-gradient(135deg, #991B1B 0%, #EF4444 100%)',
       lightBg: '#FEF2F2',
       tag: totalEdicionesCount > 0 ? `${totalEdicionesCount} ${totalEdicionesCount === 1 ? 'edición' : 'ediciones'}` : null,
+      color: '#267342',
+      gradient: 'linear-gradient(135deg, #195630 0%, #267342 100%)',
+      lightBg: '#E8F2EA',
     },
   ];
 
@@ -1172,14 +1178,17 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
             )}
 
             {/* ════ TAB 5: FECHAS Y HORARIOS ════ */}
+            {/* ════ TAB: HORARIOS, FECHAS Y REQUISITOS ════ */}
             {activeTab === 'fechas' && (
               <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <div style={{
                   background: 'linear-gradient(135deg, #991B1B 0%, #EF4444 100%)',
+                  background: 'linear-gradient(135deg, #195630 0%, #267342 100%)',
                   borderRadius: '12px',
                   padding: '1.6rem 1.8rem',
                   color: '#FFFFFF',
                   boxShadow: '0 6px 20px rgba(153,27,27,0.25)',
+                  boxShadow: '0 6px 20px rgba(25,86,48,0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -1189,9 +1198,12 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                   <div>
                     <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: '0 0 0.35rem 0', color: '#FFFFFF' }}>
                       Fechas y Horarios
+                      Horarios, Fechas y Requisitos
                     </h2>
                     <p style={{ fontSize: '0.88rem', margin: 0, color: '#FEE2E2' }}>
                       Consulta los periodos académicos y horarios del programa
+                    <p style={{ fontSize: '0.88rem', margin: 0, color: '#E3F1E6' }}>
+                      Información académica y de admisión del programa
                     </p>
                   </div>
                 </div>
@@ -1233,12 +1245,41 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#334155', fontSize: '0.92rem', lineHeight: 1.5 }}>
                                 <CalendarDays size={16} color="#64748B" />
                                 <span><strong>Fechas:</strong> {edicion.fecha_inicio && formatDate(edicion.fecha_inicio)}{edicion.fecha_inicio && edicion.fecha_fin && ' al '}{edicion.fecha_fin && formatDate(edicion.fecha_fin)}</span>
+                {[
+                  { id: 'horarios', title: 'Horarios', icon: Clock },
+                  { id: 'fechas', title: 'Fechas', icon: CalendarDays },
+                  { id: 'requisitos', title: 'Requisitos de admisión', icon: FileText },
+                ].map(({ id, title, icon: SectionIcon }) => {
+                  const expanded = expandedSchedulePanels[id];
+                  return (
+                    <section key={id} style={{ overflow: 'hidden', border: '1px solid #D7E4DA', borderRadius: '12px', background: '#FFFFFF', boxShadow: '0 4px 16px rgba(25,86,48,.06)' }}>
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        aria-controls={`program-schedule-${id}`}
+                        onClick={() => setExpandedSchedulePanels((current) => ({ ...current, [id]: !current[id] }))}
+                        style={{ display: 'flex', width: '100%', minHeight: '64px', alignItems: 'center', gap: '.75rem', padding: '1rem 1.2rem', border: 0, background: expanded ? '#F0F6F1' : '#FFFFFF', color: '#173A28', cursor: 'pointer', textAlign: 'left', font: 'inherit', transition: 'background .18s ease' }}
+                      >
+                        <SectionIcon size={20} color="#267342" />
+                        <span style={{ flex: 1, fontSize: '1.02rem', fontWeight: 800 }}>{title}</span>
+                        <ChevronDown size={19} color="#267342" style={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform .2s ease' }} />
+                      </button>
+                      <div id={`program-schedule-${id}`} hidden={!expanded} style={{ display: expanded ? 'grid' : 'none', gap: '.65rem', padding: '0 1.2rem 1.1rem' }}>
+                          {id === 'horarios' && (prog.ediciones || []).filter((edicion) => edicion.horario).length > 0 ? (
+                            [...new Set((prog.ediciones || []).map((edicion) => edicion.horario).filter(Boolean))].map((horario) => (
+                              <div key={horario} style={{ padding: '.8rem 1rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.5 }}>
+                                <strong>Horario:</strong> {horario}
                               </div>
                             )}
                             {edicion.horario && (
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginTop: tieneFechas ? '0.55rem' : 0, color: '#334155', fontSize: '0.92rem', lineHeight: 1.5 }}>
                                 <Clock size={16} color="#64748B" />
                                 <span><strong>Horario:</strong> {edicion.horario}</span>
+                            ))
+                          ) : id === 'fechas' && (prog.ediciones || []).some((edicion) => edicion.fecha_inicio || edicion.fecha_fin) ? (
+                            (prog.ediciones || []).filter((edicion) => edicion.fecha_inicio || edicion.fecha_fin).map((edicion, index) => (
+                              <div key={edicion.id_edicion || `${edicion.fecha_inicio || ''}-${edicion.fecha_fin || ''}-${index}`} style={{ padding: '.8rem 1rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.5 }}>
+                                <strong>Fechas:</strong> {edicion.fecha_inicio && formatDate(edicion.fecha_inicio)}{edicion.fecha_inicio && edicion.fecha_fin && ' al '}{edicion.fecha_fin && formatDate(edicion.fecha_fin)}
                               </div>
                             )}
                           </div>
@@ -1252,6 +1293,20 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                   )}
                 </article>
 
+                            ))
+                          ) : id === 'requisitos' && prog.requisitos_admision ? (
+                            <div style={{ padding: '.9rem 1rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
+                              {prog.requisitos_admision}
+                            </div>
+                          ) : (
+                            <p style={{ margin: 0, padding: '.85rem 1rem', border: '1px solid #E5ECE6', borderRadius: '9px', background: '#FAFCFA', color: '#66756A' }}>
+                              {id === 'horarios' ? 'Los horarios aún no están disponibles.' : id === 'fechas' ? 'Las fechas aún no están disponibles.' : 'Los requisitos de admisión aún no están disponibles.'}
+                            </p>
+                          )}
+                      </div>
+                    </section>
+                  );
+                })}
               </div>
             )}
 
@@ -1446,4 +1501,3 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
     </div>
   );
 };
-

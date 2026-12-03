@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   GraduationCap,
+  Eye,
   Save,
   X
 } from 'lucide-react';
@@ -108,6 +109,16 @@ export const ProgramEditorFixed = ({
 
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState('');
+  const [mostrarTutorial, setMostrarTutorial] = useState(false);
+
+  useEffect(() => {
+    if (!mostrarTutorial) return undefined;
+    const cerrarConEscape = (event) => {
+      if (event.key === 'Escape') setMostrarTutorial(false);
+    };
+    window.addEventListener('keydown', cerrarConEscape);
+    return () => window.removeEventListener('keydown', cerrarConEscape);
+  }, [mostrarTutorial]);
 
   const esEdicion =
     initialProgramId !== null &&
@@ -517,8 +528,19 @@ export const ProgramEditorFixed = ({
 
           <Grupo
             titulo="Documentación académica"
-            descripcion="Enlace de información del programa, sin crear una convocatoria."
+            descripcion="Enlace de información del programa y tutorial para el registro de maestrías o diplomados."
           >
+            <div className="pe-tutorial-row">
+              <span>¿Necesitas ayuda para registrar el programa?</span>
+              <button
+                type="button"
+                className="pe-video-preview-button"
+                onClick={() => setMostrarTutorial(true)}
+                aria-haspopup="dialog"
+              >
+                <Eye size={16} /> Visualizar tutorial
+              </button>
+            </div>
             <Campo titulo="Enlace al PDF del programa">
               <input
                 type="url"
@@ -564,6 +586,44 @@ export const ProgramEditorFixed = ({
             </button>
           </div>
         </form>
+      )}
+
+      {mostrarTutorial && (
+        <div
+          className="pe-video-modal-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setMostrarTutorial(false);
+          }}
+        >
+          <section
+            className="pe-video-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pe-video-modal-title"
+          >
+            <header className="pe-video-modal-header">
+              <h2 id="pe-video-modal-title">Tutorial de registro de programas</h2>
+              <button
+                type="button"
+                className="pe-video-modal-close"
+                onClick={() => setMostrarTutorial(false)}
+                aria-label="Cerrar tutorial"
+                autoFocus
+              >
+                <X size={20} />
+              </button>
+            </header>
+            <div className="pe-video-frame-wrap">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/fYkQvWzgZKQ?autoplay=1&rel=0"
+                title="Tutorial para registrar una maestría o diplomado"
+                allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </section>
+        </div>
       )}
     </div>
   );

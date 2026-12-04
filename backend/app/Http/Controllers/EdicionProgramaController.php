@@ -149,6 +149,8 @@ class EdicionProgramaController extends Controller
                 'max:150',
             ],
 
+            'modalidad_estudio' => ['nullable', 'string', Rule::in(['Virtual', 'Virtualidad', 'Presencial', 'Semipresencial'])],
+
             'descripcion' => [
                 'nullable',
                 'string',
@@ -311,6 +313,8 @@ class EdicionProgramaController extends Controller
                 'string',
                 'max:150',
             ],
+
+            'modalidad_estudio' => ['sometimes', 'nullable', 'string', Rule::in(['Virtual', 'Virtualidad', 'Presencial', 'Semipresencial'])],
 
             'descripcion' => [
                 'sometimes',

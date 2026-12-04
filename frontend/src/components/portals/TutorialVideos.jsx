@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ExternalLink, Play, X } from 'lucide-react';
 import './TutorialVideos.css';
 
@@ -24,11 +25,35 @@ export function TutorialVideoButton({ tutorialId, label = 'Ver tutorial', classN
 
   if (!tutorial) return null;
 
+  const abrirTutorial = () => {
+    const url = `https://www.youtube.com/watch?v=${tutorial.videoId}`;
+    const ancho = 1000;
+    const alto = 680;
+    const izquierda = Math.max(0, Math.round((window.screen.availWidth - ancho) / 2));
+    const arriba = Math.max(0, Math.round((window.screen.availHeight - alto) / 2));
+    const popup = window.open(
+      url,
+      'tutorialVideoPopup',
+      `popup=yes,width=${ancho},height=${alto},left=${izquierda},top=${arriba},resizable=yes,scrollbars=yes`
+    );
+
+    if (popup) {
+      popup.opener = null;
+      popup.focus();
+      setAbierto(false);
+      return;
+    }
+
+    // Si el navegador bloquea ventanas emergentes, mostrar un diálogo pequeño
+    // con un enlace directo que el usuario pueda abrir manualmente.
+    setAbierto(true);
+  };
+
   return <>
-    <button type="button" className={className} onClick={() => setAbierto(true)} aria-haspopup="dialog">
+    <button type="button" className={className} onClick={abrirTutorial} aria-haspopup="dialog">
       <Play size={15} /> {label}
     </button>
-    {abierto && <div className="tutorial-video-backdrop" onMouseDown={(event) => {
+    {abierto && createPortal(<div className="tutorial-video-backdrop" onMouseDown={(event) => {
       if (event.target === event.currentTarget) setAbierto(false);
     }}>
       <section className="tutorial-video-dialog" role="dialog" aria-modal="true" aria-labelledby={`tutorial-title-${tutorial.id}`}>
@@ -38,20 +63,14 @@ export function TutorialVideoButton({ tutorialId, label = 'Ver tutorial', classN
             <X size={20} />
           </button>
         </header>
-        <div className="tutorial-video-frame">
-          <iframe
-            src={`https://www.youtube.com/embed/${tutorial.videoId}?autoplay=1&rel=0`}
-            title={tutorial.titulo}
-            allow="autoplay; encrypted-media; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
+        <div className="tutorial-video-blocked-message">
+          El navegador impide reproducir este video dentro de la página. Ábrelo en la ventana de YouTube para verlo.
         </div>
-        <a className="tutorial-video-fallback" href={`https://youtu.be/${tutorial.videoId}`} target="_blank" rel="noopener noreferrer">
-          Si el video no reproduce aquí, abrir en YouTube <ExternalLink size={14} />
+        <a className="tutorial-video-fallback" href={`https://www.youtube.com/watch?v=${tutorial.videoId}`} target="_blank" rel="noopener noreferrer">
+          Abrir {tutorial.titulo} en YouTube <ExternalLink size={14} />
         </a>
       </section>
-    </div>}
+    </div>, document.body)}
   </>;
 }
 

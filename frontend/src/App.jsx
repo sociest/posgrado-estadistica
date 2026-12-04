@@ -11,6 +11,7 @@ import { KpiSection } from './components/home/KpiSection';
 import { ImpactSection } from './components/home/ImpactSection';
 import { EventsSection } from './components/home/EventsSection';
 import SocialNetworksSection from './components/home/SocialNetworksSection';
+import { FAQSection } from './components/home/FAQSection';
 import { MasterBannerPopup } from './components/common/MasterBannerPopup';
 
 const InstitutionView = lazy(() => import('./components/institution/InstitutionView').then((m) => ({ default: m.InstitutionView })));
@@ -162,6 +163,7 @@ const MainApp = () => {
               onExplorePrograms={() => { setCurrentTab('programas'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               onAboutInstitution={() => { setCurrentTab('institucion'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             />
+            <FAQSection />
           </div>
         )}
         {currentTab === 'institucion' && <InstitutionView />}

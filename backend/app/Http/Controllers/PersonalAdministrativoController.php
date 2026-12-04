@@ -6,9 +6,17 @@ use App\Models\PersonalAdministrativo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class PersonalAdministrativoController extends Controller
 {
+    public function subirFoto(Request $request): JsonResponse
+    {
+        $request->validate(['archivo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120']]);
+        $path = $request->file('archivo')->store('personal-administrativo/fotos', 'public');
+        return response()->json(['success' => true, 'data' => ['path' => $path, 'url' => url(Storage::disk('public')->url($path))]], 201);
+    }
+
     public function publico(): JsonResponse
     {
         $personal = PersonalAdministrativo::query()

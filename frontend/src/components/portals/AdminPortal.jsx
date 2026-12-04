@@ -62,11 +62,13 @@ import {
   LogOut,
   Bell,
   Newspaper,
-  Star
+  Star,
+  Video
 } from 'lucide-react';
 import { ProgramEditorFixed } from './ProgramEditorFixed';
 import { EditionManager } from './EditionManager';
 import { ProgramOverview } from './ProgramOverview';
+import { TutorialVideoButton, TutorialVideosGuide } from './TutorialVideos';
 import { apiJson } from '../../utils/api';
 import { useDialogAccessibility } from '../../hooks/useDialogAccessibility';
 import '../../styles/admin-portal.css';
@@ -1029,6 +1031,8 @@ export const AdminPortal = ({ onExitAdmin }) => {
               <RefreshCw size={15} className={isLoading ? 'animate-spin' : ''} />
             </button>
 
+            <TutorialVideoButton tutorialId="admin" label="Tutorial del panel" className="adm-tutorial-topbar-button" />
+
             <button className="adm-topbar-icon-btn" title="Notificaciones del sistema">
               <Bell size={15} />
               <span className="adm-notif-dot"></span>
@@ -1078,6 +1082,15 @@ export const AdminPortal = ({ onExitAdmin }) => {
               >
                 <span className="adm-nav-icon"><BookMarked size={18} /></span>
                 <span className="adm-nav-label">Mallas Curriculares</span>
+              </button>
+
+              <button
+                onClick={() => { setActiveTab('tutoriales'); setIsMobileSidebarOpen(false); }}
+                className={`adm-nav-item ${activeTab === 'tutoriales' ? 'active' : ''}`}
+                title="Guía de videos"
+              >
+                <span className="adm-nav-icon"><Video size={18} /></span>
+                <span className="adm-nav-label">Guía de videos</span>
               </button>
 
               <button
@@ -1357,6 +1370,7 @@ export const AdminPortal = ({ onExitAdmin }) => {
                         Convocatorias vigentes y archivo de convocatorias canceladas o finalizadas.
                       </p>
                     </div>
+                    <TutorialVideoButton tutorialId="ediciones" />
                     {convocatoriasTab === 'finalizadas' && (
                       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                         <button type="button" onClick={handleSyncConvocatorias} className="btn btn-secondary" title="Consultar el servicio de archivo histórico">
@@ -1479,6 +1493,8 @@ export const AdminPortal = ({ onExitAdmin }) => {
                   onMallasChange={setMallasCurriculares}
                 />
               )}
+
+              {activeTab === 'tutoriales' && <TutorialVideosGuide />}
 
               {/* 3. SECCIÓN USUARIOS */}
               {activeTab === 'usuarios' && (

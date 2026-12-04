@@ -1232,14 +1232,17 @@ export const AdminPortal = ({ onExitAdmin }) => {
                           </p>
                         </div>
 
-                        <button
-                          onClick={handleOpenCreateProgram}
-                          className="btn btn-primary"
-                          style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
-                        >
-                          <Plus size={16} />
-                          <span>Nuevo Programa</span>
-                        </button>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+                          <TutorialVideoButton tutorialId="registro" label="Tutorial de registro" />
+                          <button
+                            onClick={handleOpenCreateProgram}
+                            className="btn btn-primary"
+                            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                          >
+                            <Plus size={16} />
+                            <span>Nuevo Programa</span>
+                          </button>
+                        </div>
                       </div>
 
                       {/* FILTRO POR ESTADO: PROGRAMAS ACTIVOS / INACTIVOS */}

@@ -245,6 +245,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/admin/reportes/metricas', [ReportesController::class, 'metricas']);
 
         Route::get('/admin/personal-administrativo', [PersonalAdministrativoController::class, 'administrar']);
+        Route::post('/personal-administrativo/upload-foto', [PersonalAdministrativoController::class, 'subirFoto']);
         Route::post('/personal-administrativo', [PersonalAdministrativoController::class, 'crear']);
         Route::put('/personal-administrativo/{id}', [PersonalAdministrativoController::class, 'actualizar']);
         Route::patch('/personal-administrativo/{id}/desactivar', [PersonalAdministrativoController::class, 'desactivar']);

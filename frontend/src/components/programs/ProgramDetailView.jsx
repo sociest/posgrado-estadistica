@@ -156,76 +156,47 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
     return String(rawProgram?.tipo_programa || rawProgram?.type || '').toLowerCase().includes('maestr');
   }, [rawProgram]);
 
-  
-  // Currículum modular: mostrar únicamente materias activas
+  // Currículum modular estructurado directamente desde la base de datos
   const curriculum = useMemo(() => {
     if (!mallaActiva) return [];
-
-    const modulos = Array.isArray(mallaActiva.modulos)
-      ? mallaActiva.modulos
-      : [];
-
+    const modulos = Array.isArray(mallaActiva.modulos) ? mallaActiva.modulos : [];
     const materiasDiplomado = Array.isArray(mallaActiva.materias_diplomado)
       ? mallaActiva.materias_diplomado
       : Array.isArray(mallaActiva.materiasDiplomado)
         ? mallaActiva.materiasDiplomado
         : [];
 
-    // Aceptar únicamente el estado activo desde Laravel.
-    const materiaEstaActiva = (m) => {
-      const materia = m.materia || m;
-
-      return (
-        materia.activo === true ||
-        materia.activo === 1 ||
-        materia.activo === '1'
-      );
-    };
-
     if (modulos.length > 0) {
       return modulos.map((mod, idx) => ({
         id: mod.id_mod || idx,
         semester: mod.nombre_mod || `Módulo ${idx + 1}`,
-
-        modules: (mod.materias || [])
-          .filter(materiaEstaActiva)
-          .map((m, mIdx) => {
-            const matObj = m.materia || m;
-
-            return {
-              id: matObj.id_mat || m.id_mat || mIdx,
-              code: `MAT-${matObj.id_mat || (idx + 1) * 10 + mIdx}`,
-              name:
-                matObj.nombre_mat ||
-                matObj.nombre ||
-                `Materia #${matObj.id_mat || mIdx + 1}`,
-              desc: matObj.descripcion || null,
-            };
-          }),
+        modules: (mod.materias || []).map((m, mIdx) => {
+          const matObj = m.materia || m;
+          const pivot = m.pivot || {};
+          return {
+            id: matObj.id_mat || m.id_mat || mIdx,
+            code: `MAT-${matObj.id_mat || (idx + 1) * 10 + mIdx}`,
+            name: matObj.nombre_mat || matObj.nombre || `Materia #${matObj.id_mat || mIdx + 1}`,
+            desc: matObj.descripcion || null,
+          };
+        }),
       }));
     }
 
     if (materiasDiplomado.length > 0) {
       return [{
         id: mallaActiva.id_malla || 1,
-        semester:
-          mallaActiva.nombre_malla || 'Módulos del Diplomado',
-
-        modules: materiasDiplomado
-          .filter(materiaEstaActiva)
-          .map((m, mIdx) => {
-            const matObj = m.materia || m;
-
-            return {
-              id: matObj.id_mat || m.id_mat || mIdx,
-              code: `DIP-${matObj.id_mat || mIdx + 1}`,
-              name:
-                matObj.nombre_mat ||
-                matObj.nombre ||
-                `Módulo #${matObj.id_mat || mIdx + 1}`,
-              desc: matObj.descripcion || null,
-            };
-          }),
+        semester: mallaActiva.nombre_malla || 'Módulos del Diplomado',
+        modules: materiasDiplomado.map((m, mIdx) => {
+          const matObj = m.materia || m;
+          const pivot = m.pivot || {};
+          return {
+            id: matObj.id_mat || m.id_mat || mIdx,
+            code: `DIP-${matObj.id_mat || mIdx + 1}`,
+            name: matObj.nombre_mat || matObj.nombre || `Módulo #${matObj.id_mat || mIdx + 1}`,
+            desc: matObj.descripcion || null,
+          };
+        }),
       }];
     }
 
@@ -301,7 +272,8 @@ export const ProgramDetailView = ({ programId, program: initialProgram, onBack, 
       docentes,
       duration: edicionActiva?.duracion || null,
       horario: edicionActiva?.horario || null,
-      modality: edicionActiva?.modalidad_titulacion || null,
+      modality: edicionActiva?.modalidad_estudio || null,
+      modalidad_estudio: edicionActiva?.modalidad_estudio || null,
       modalidad_titulacion: edicionActiva?.modalidad_titulacion || null,
       requisitos_admision: edicionActiva?.requisitos || null,
       convocatoria: edicionActiva?.convocatoria || rawProgram.enlace_pdf_programa || null,
@@ -410,8 +382,16 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
       tag: docentesList.length > 0 ? `${docentesList.length} docentes` : null,
     },
     {
+      id: 'horarios',
+      label: 'Horarios',
+      icon: Clock,
+      color: '#7C3AED',
+      gradient: 'linear-gradient(135deg, #6D28D9 0%, #8B5CF6 100%)',
+      lightBg: '#F5F3FF',
+    },
+    {
       id: 'fechas',
-      label: 'Horarios, Fechas y Requisitos',
+      label: 'Fechas y Requisitos',
       icon: CalendarDays,
       color: '#267342',
       gradient: 'linear-gradient(135deg, #195630 0%, #267342 100%)',
@@ -658,13 +638,13 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
 
             <div style={{ padding: '1.15rem 1.4rem', borderRight: '1px solid rgba(255,255,255,0.08)', background: 'rgba(192, 132, 252, 0.05)' }}>
               <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#C084FC', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '0.25rem' }}>
-                Horario de Clases
+                Horario y Modalidad de Clases
               </div>
               <div style={{ fontSize: '0.98rem', fontWeight: 800, color: '#FFFFFF' }}>
                 {prog.horario || 'No especificado'}
               </div>
               <div style={{ fontSize: '0.78rem', color: '#94A3B8', marginTop: '0.25rem' }}>
-                {prog.modality || 'Modalidad de impartición'}
+                Modalidad de clases: {prog.modality || 'No especificada'}
               </div>
             </div>
 
@@ -1079,7 +1059,25 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
               </section>
             )}
 
-            {/* Pestaña única: horarios, fechas y requisitos */}
+            {activeTab === 'horarios' && (
+              <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <header style={{ padding: '1.4rem 1.6rem', borderRadius: '12px', color: '#FFFFFF', background: 'linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%)' }}>
+                  <h2 style={{ margin: '0 0 .35rem', fontSize: '1.35rem', fontWeight: 900, color: '#FFFFFF' }}>Horarios y Modalidad de Clases</h2>
+                  <p style={{ margin: 0, color: '#EDE9FE', fontSize: '.9rem' }}>Información registrada para cada edición del programa.</p>
+                </header>
+                {(prog.ediciones || []).filter((edicion) => edicion.horario || edicion.modalidad_estudio).length > 0
+                  ? (prog.ediciones || []).filter((edicion) => edicion.horario || edicion.modalidad_estudio).map((edicion, index) => (
+                    <article key={edicion.id_edicion || index} style={{ padding: '1rem 1.2rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.8 }}>
+                      <strong>{edicion.nombre_edicion || `Edición ${index + 1}`}</strong>
+                      <div><strong>Horario:</strong> {edicion.horario || 'No especificado'}</div>
+                      <div><strong>Modalidad de clases:</strong> {edicion.modalidad_estudio || 'No especificada'}</div>
+                    </article>
+                  ))
+                  : <p style={{ margin: 0, padding: '.85rem 1rem', border: '1px solid #E5ECE6', borderRadius: '9px', background: '#FAFCFA', color: '#66756A' }}>Los horarios y la modalidad de clases aún no están disponibles.</p>}
+              </div>
+            )}
+
+            {/* Pestaña de horarios, fechas y requisitos */}
             {activeTab === 'fechas' && (
               <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <header style={{ padding: '1.4rem 1.6rem', borderRadius: '12px', color: '#FFFFFF', background: 'linear-gradient(135deg, #195630 0%, #267342 100%)', boxShadow: '0 6px 20px rgba(25,86,48,.2)' }}>
@@ -1094,7 +1092,7 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                 ].map(({ id, title, icon: SectionIcon }) => {
                   const expanded = expandedSchedulePanels[id];
                   const items = id === 'horarios'
-                    ? [...new Set((prog.ediciones || []).map((edicion) => edicion.horario).filter(Boolean))]
+                    ? [...new Map((prog.ediciones || []).filter((edicion) => edicion.horario || edicion.modalidad_estudio).map((edicion) => [`${edicion.horario || ''}|${edicion.modalidad_estudio || ''}`, edicion])).values()]
                     : id === 'fechas'
                       ? (prog.ediciones || []).filter((edicion) => edicion.fecha_inicio || edicion.fecha_fin)
                       : (prog.requisitos_admision ? [prog.requisitos_admision] : []);
@@ -1115,7 +1113,7 @@ const whatsappUrl = useInstitutionWhatsApp(whatsappMessage);
                       <div id={`program-schedule-${id}`} hidden={!expanded} style={{ display: expanded ? 'grid' : 'none', gap: '.65rem', padding: '0 1.2rem 1.1rem' }}>
                         {items.length > 0 ? items.map((item, index) => (
                           <div key={id === 'horarios' ? item : item.id_edicion || `${item.fecha_inicio || ''}-${item.fecha_fin || ''}-${index}`} style={{ padding: '.85rem 1rem', border: '1px solid #DCE8DE', borderRadius: '9px', background: '#F8FBF8', color: '#33483A', lineHeight: 1.6, whiteSpace: id === 'requisitos' ? 'pre-line' : 'normal' }}>
-                            {id === 'horarios' ? <><strong>Horario:</strong> {item}</> : id === 'fechas' ? <><strong>Fechas:</strong> {item.fecha_inicio && formatDate(item.fecha_inicio)}{item.fecha_inicio && item.fecha_fin && ' al '}{item.fecha_fin && formatDate(item.fecha_fin)}</> : item}
+                            {id === 'horarios' ? <>{item.horario && <><strong>Horario:</strong> {item.horario}</>}{item.horario && item.modalidad_estudio && ' · '}{item.modalidad_estudio && <><strong>Modalidad:</strong> {item.modalidad_estudio}</>}</> : id === 'fechas' ? <><strong>Fechas:</strong> {item.fecha_inicio && formatDate(item.fecha_inicio)}{item.fecha_inicio && item.fecha_fin && ' al '}{item.fecha_fin && formatDate(item.fecha_fin)}</> : item}
                           </div>
                         )) : (
                           <p style={{ margin: 0, padding: '.85rem 1rem', border: '1px solid #E5ECE6', borderRadius: '9px', background: '#FAFCFA', color: '#66756A' }}>

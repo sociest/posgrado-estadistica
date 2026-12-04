@@ -28,6 +28,7 @@ class EdicionPrograma extends Model
         'fecha_fin',
         'duracion',
         'horario',
+        'modalidad_estudio',
         'descripcion',
         'modalidad_titulacion',
         'requisitos',

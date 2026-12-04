@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, CheckCircle2, ChevronRight, Edit2, Eye, Layers, Plus, RefreshCw, Save, Search, UserX, Trash2, RotateCcw, X } from 'lucide-react';
 import { apiJson } from '../../../utils/api';
 import { useDialogAccessibility } from '../../../hooks/useDialogAccessibility';
+import { TutorialVideoButton } from '../TutorialVideos';
 
 // Las respuestas de algunas rutas pueden venir como { success, data }.
 const extraer = (respuesta) => respuesta?.data ?? respuesta;
@@ -236,6 +237,7 @@ export default function MallasCurricularesPanel({ programas = [], onMallasChange
       <div><h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: 0 }}>Mallas Curriculares</h3>
         <p style={{ margin: '6px 0 0', color: 'var(--color-text-muted)' }}>Administración de planes de estudio, módulos y materias de diplomados y maestrías.</p></div>
       <div style={{ display: 'flex', gap: 8 }}>
+        <TutorialVideoButton tutorialId="mallas" />
         {boton(recargar, 'Actualizar', RefreshCw, cargando || guardando)}
         <button type="button" onClick={abrirNuevaMalla} className="btn btn-primary"><Plus size={16} /> Nueva malla</button>
       </div>

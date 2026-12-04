@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 
 import { apiJson } from '../../utils/api';
+import { TutorialVideoButton } from './TutorialVideos';
 import './EditionManager.css';
 
 const ESTADOS = [
@@ -35,6 +36,7 @@ const CAMPOS = [
   ['fecha_fin', 'Fecha de finalización', 'date'],
   ['duracion', 'Duración', 'text'],
   ['horario', 'Horario', 'text'],
+  ['modalidad_estudio', 'Modalidad de cursado', 'select'],
   ['descripcion', 'Descripción', 'textarea'],
   ['modalidad_titulacion', 'Modalidad de titulación', 'textarea'],
   ['requisitos', 'Requisitos', 'textarea'],
@@ -48,6 +50,7 @@ const NUEVA = {
   fecha_fin: '',
   duracion: '',
   horario: '',
+  modalidad_estudio: '',
   descripcion: '',
   modalidad_titulacion: '',
   requisitos: '',
@@ -614,20 +617,20 @@ export const EditionManager = ({
           </p>
         </div>
 
-        {!showForm && (
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={nuevaEdicion}
-            disabled={
-              loading ||
-              mallasActivas.length === 0
-            }
-          >
-            <Plus size={16} />
-            Nueva edición
-          </button>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <TutorialVideoButton tutorialId="ediciones" />
+          {!showForm && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={nuevaEdicion}
+              disabled={loading || mallasActivas.length === 0}
+            >
+              <Plus size={16} />
+              Nueva edición
+            </button>
+          )}
+        </div>
       </div>
 
       {error && (
@@ -755,7 +758,17 @@ export const EditionManager = ({
               >
                 {label}
 
-                {type === 'textarea' ? (
+                {type === 'select' ? (
+                  <select
+                    value={form[key]}
+                    onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+                  >
+                    <option value="">Selecciona una modalidad</option>
+                    <option value="Virtualidad">Virtualidad</option>
+                    <option value="Presencial">Presencial</option>
+                    <option value="Semipresencial">Semipresencial</option>
+                  </select>
+                ) : type === 'textarea' ? (
                   <textarea
                     rows={3}
                     required={key === 'nombre_edicion'}
